@@ -6,42 +6,41 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Space+Grotesk:wght@500..700&display=block">
 <style>
   /* Una diapositiva 1080×1350 (4:5, vale para Instagram y LinkedIn).
-     plantilla.html?n=3&d=2 dibuja la diapositiva 2 de la publicación 3 de posts.js. */
-  :root { --azul: #0055FF; --azul-claro: #5B93FF; --tinta: #EDF1FA; --suave: #9AA6BF; --fondo: #0A0F1E; --tarjeta: #121A2E; --linea: #22304D; --mal: #FF5A5A; --ok: #22C55E; }
+     plantilla.html?n=3&d=2 dibuja la diapositiva 2 de la publicación 3 de posts.js (&src=otro.js para pruebas). */
+  :root { --azul: #0055FF; --azul-claro: #5B93FF; --tinta: #0F172A; --suave: #55627A; --fondo: #F3F5FA; --tarjeta: #fff; --linea: #DCE2EE; --mal: #FF5A5A; --k: rgba(0,85,255,.07); --velo: rgba(243,245,250,.86); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1350px; overflow: hidden; }
   body { font-family: "DM Sans", system-ui, sans-serif; background: var(--fondo); color: var(--tinta); -webkit-font-smoothing: antialiased; position: relative; }
-  /* Rejilla suave y brillo azul, como las imágenes de la web y del turnero */
-  body::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 54px 54px; }
-  body::after { content: ""; position: absolute; left: -300px; top: -360px; width: 1100px; height: 1100px; background: radial-gradient(circle, rgba(0,85,255,.30), transparent 62%); pointer-events: none; }
+  body.oscuro { --tinta: #EDF1FA; --suave: #9AA6BF; --fondo: #0A0F1E; --tarjeta: #121A2E; --linea: #22304D; --k: rgba(255,255,255,.045); --velo: rgba(10,15,30,.84); }
+  body.cierre { --tinta: #fff; --suave: #D6E2FF; --fondo: #0047D6; --k: rgba(255,255,255,.10); --velo: rgba(0,71,214,.86); }
 
-  #marca { position: absolute; left: 88px; top: 72px; display: flex; align-items: center; gap: 18px; z-index: 2; }
-  #marca img { width: 58px; height: 58px; border-radius: 14px; }
-  #marca span { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .02em; }
-  #num { position: absolute; right: 88px; top: 84px; font-family: "Space Grotesk", sans-serif; font-size: 30px; font-weight: 700; color: var(--suave); z-index: 2; }
-  #pie { position: absolute; left: 88px; right: 88px; bottom: 66px; display: flex; align-items: center; justify-content: space-between; font-size: 28px; font-weight: 600; color: var(--suave); z-index: 2; }
-  #sigue { width: 76px; height: 76px; border-radius: 50%; border: 4px solid var(--azul-claro); color: var(--azul-claro); display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; }
-  #cuerpo { position: absolute; left: 88px; right: 88px; top: 190px; bottom: 190px; display: flex; flex-direction: column; justify-content: center; z-index: 1; }
+  /* Foto real en blanco y negro, velada con el color del fondo */
+  #foto { position: absolute; inset: 0; }
+  #foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  #foto::after { content: ""; position: absolute; inset: 0; background: var(--velo); }
+  /* La K del logo, enorme y desvanecida en una esquina */
+  #k { position: absolute; right: -300px; bottom: -520px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1350px; line-height: 1; color: var(--k); pointer-events: none; }
+  body.k-arriba #k { bottom: auto; top: -560px; }
+  body.con-foto { --k: rgba(0,85,255,.05); }
 
-  h1, h2 { font-family: "Space Grotesk", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -.02em; }
-  em { font-style: normal; color: var(--azul-claro); }
-  .etiqueta { display: inline-block; background: var(--azul); color: #fff; font-weight: 800; font-size: 28px; letter-spacing: .12em; text-transform: uppercase; padding: 12px 22px; border-radius: 8px; margin-bottom: 40px; }
+  #cuerpo { position: absolute; left: 88px; right: 88px; top: 160px; bottom: 190px; display: flex; flex-direction: column; justify-content: center; z-index: 2; }
+  #num { position: absolute; right: 88px; top: 84px; font-family: "Space Grotesk", sans-serif; font-size: 30px; font-weight: 700; color: var(--suave); z-index: 3; }
+  #pie { position: absolute; left: 88px; right: 88px; bottom: 70px; display: flex; align-items: center; justify-content: space-between; z-index: 3; }
+  #marca { display: flex; align-items: center; gap: 16px; }
+  #marca img { width: 60px; height: 60px; border-radius: 15px; }
+  #marca span { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 40px; letter-spacing: -.02em; }
+  #web { background: var(--tinta); color: var(--fondo); font-weight: 700; font-size: 30px; padding: 14px 32px; border-radius: 40px; }
+  body.cierre #pie { display: none; }
 
-  /* Portada: fondo claro, titular grande y el icono 3D de la solución */
-  body.portada { --fondo: #F3F5FA; --tinta: #0F172A; --suave: #55627A; }
-  body.portada::before { background-image: linear-gradient(rgba(15,23,42,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.045) 1px, transparent 1px); }
-  body.portada::after { left: auto; right: -320px; top: auto; bottom: -380px; background: radial-gradient(circle, rgba(0,85,255,.16), transparent 62%); }
-  body.portada em { color: var(--azul); }
-  body.portada #cuerpo { justify-content: flex-start; top: 200px; }
-  body.portada h1 { font-size: 118px; line-height: .98; }
-  body.portada .sub { margin-top: 40px; font-size: 44px; line-height: 1.3; font-weight: 500; color: var(--suave); max-width: 880px; }
-  body.portada #sigue { border-color: var(--azul); color: var(--azul); }
-  #icono { position: absolute; right: 88px; bottom: 170px; width: 500px; height: 500px; object-fit: cover; border-radius: 48px; box-shadow: 0 30px 70px rgba(15,23,42,.18), 0 0 0 1px rgba(15,23,42,.06); z-index: 0; }
-  body.con-icono #cuerpo { bottom: 690px; }
+  h1, h2, .t { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -.035em; }
+  em { font-style: normal; background: var(--azul); color: #fff; padding: 0 .16em .04em; border-radius: .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .etiqueta { display: inline-block; background: var(--tinta); color: var(--fondo); font-weight: 800; font-size: 26px; letter-spacing: .1em; text-transform: uppercase; padding: 12px 22px; border-radius: 10px; margin-bottom: 36px; }
 
-  h2 { font-size: 76px; line-height: 1.02; margin-bottom: 56px; }
+  h1 { font-size: 124px; line-height: 1.04; }
+  .sub { margin-top: 40px; font-size: 44px; line-height: 1.3; font-weight: 500; color: var(--suave); max-width: 860px; }
+  body.portada #cuerpo { justify-content: flex-end; }
+  h2 { font-size: 80px; line-height: 1.05; margin-bottom: 56px; }
   .texto { font-size: 50px; line-height: 1.36; font-weight: 500; }
-  .texto em { font-weight: 700; }
 
   .item { display: flex; align-items: center; gap: 32px; padding: 34px 0; border-bottom: 3px solid var(--linea); font-size: 50px; font-weight: 600; line-height: 1.2; }
   .item:last-child { border-bottom: 0; }
@@ -54,67 +53,123 @@
   .cab { font-size: 30px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; padding: 0 6px 4px; color: var(--suave); }
   .cab.b { color: var(--azul-claro); }
   .celda { border-radius: 24px; padding: 28px; font-size: 40px; font-weight: 600; line-height: 1.22; min-height: 160px; display: flex; align-items: center; }
-  .celda.a { background: var(--tarjeta); color: var(--suave); border: 3px solid var(--linea); }
+  .celda.a { background: var(--tarjeta); color: var(--suave); border: 3px solid var(--linea); text-decoration: line-through; text-decoration-color: var(--mal); text-decoration-thickness: 4px; }
   .celda.b { background: var(--azul); color: #fff; }
 
-  /* Cierre: azul de marca, la llamada a la acción y la web */
-  body.cierre { --fondo: #0047D6; --suave: #CFDCFF; }
-  body.cierre::after { background: radial-gradient(circle, rgba(255,255,255,.18), transparent 62%); }
-  body.cierre #marca { display: none; }
+  /* El teléfono con una pantalla de ejemplo y los datos al lado */
+  .movil { position: relative; flex: none; }
+  .movil > img { position: relative; width: 100%; display: block; z-index: 2; pointer-events: none; }
+  .movil .pantalla { position: absolute; left: 4.6%; top: 8%; width: 90.8%; height: 87%; overflow: hidden; z-index: 3; border-radius: 0 0 13% 13% / 0 0 6% 6%; }
+  .app { width: 390px; transform-origin: 0 0; color: #fff; font-family: "DM Sans", sans-serif; padding: 14px 18px; }
+  .app .ac { font-size: 13px; font-weight: 700; color: #8E9BB5; text-transform: uppercase; letter-spacing: .08em; }
+  .app .at { font-family: "Space Grotesk", sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; margin: 4px 0 16px; }
+  .app .fila { background: #23222A; border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+  .app .fila .h { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 17px; color: #8FB3FF; width: 54px; flex: none; }
+  .app .fila .tx { flex: 1; min-width: 0; }
+  .app .fila b { display: block; font-size: 17px; }
+  .app .fila small { display: block; font-size: 14px; color: #9AA3B5; margin-top: 2px; }
+  .app .tag { font-size: 12px; font-weight: 800; padding: 5px 9px; border-radius: 20px; background: rgba(0,85,255,.25); color: #A9C3FF; white-space: nowrap; }
+  .app .tag.v { background: rgba(34,197,94,.2); color: #7BE3A0; } .app .tag.r { background: rgba(255,90,90,.2); color: #FF9B9B; }
+  .app .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .app .kpi { background: #23222A; border-radius: 16px; padding: 14px 16px; } .app .kpi small { font-size: 13px; color: #9AA3B5; } .app .kpi b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 28px; margin-top: 4px; }
+  .app .boton { margin-top: 14px; background: var(--azul); border-radius: 14px; padding: 15px; text-align: center; font-weight: 700; font-size: 17px; }
+  .app .barras { display: flex; align-items: flex-end; gap: 8px; height: 110px; background: #23222A; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
+  .app .barras i { flex: 1; background: #3B6FE0; border-radius: 6px 6px 0 0; } .app .barras i:last-child { background: var(--azul); }
+
+  .con-movil { display: flex; align-items: center; gap: 56px; }
+  .con-movil .movil { width: 370px; }
+  .datos { flex: 1; display: flex; flex-direction: column; gap: 30px; }
+  .dato { border-left: 6px solid var(--azul); padding: 6px 0 6px 26px; }
+  .dato b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 44px; line-height: 1.1; letter-spacing: -.02em; }
+  .dato span { display: block; margin-top: 8px; font-size: 32px; line-height: 1.3; color: var(--suave); font-weight: 500; }
+  .nota { margin-top: 30px; font-size: 24px; color: var(--suave); font-weight: 600; }
+  /* Portada con teléfono: el teléfono asoma por la derecha */
+  body.portada.tiene-movil #cuerpo { right: 470px; }
+  body.portada.tiene-movil h1 { font-size: 92px; }
+  body.tiene-movil #web { display: none; }
+  #movil-portada { position: absolute; right: 50px; bottom: -110px; width: 420px; z-index: 1; transform: rotate(4deg); filter: drop-shadow(0 40px 60px rgba(15,23,42,.28)); }
+  #movil-portada .movil { width: 100%; }
+
   .fin { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .fin img { width: 150px; height: 150px; border-radius: 34px; border: 6px solid #fff; margin-bottom: 70px; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
-  .fin .t { font-family: "Space Grotesk", sans-serif; font-weight: 700; text-transform: uppercase; font-size: 78px; line-height: 1.04; letter-spacing: -.02em; }
+  .fin .t { font-size: 84px; line-height: 1.04; }
   .fin .g { margin-top: 48px; font-size: 42px; font-weight: 500; line-height: 1.35; color: var(--suave); }
   .fin .url { margin-top: 64px; background: #fff; color: #0F172A; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 60px; padding: 16px 48px 20px; border-radius: 22px; }
   .fin .lugar { margin-top: 44px; font-size: 30px; font-weight: 600; color: var(--suave); }
 </style>
 </head>
 <body>
-<div id="marca"><img src="../../public/img/logo-konte.png" alt=""><span>KONTE</span></div>
+<div id="k">K</div>
 <div id="num"></div>
-<img id="icono" alt="" hidden>
 <div id="cuerpo"></div>
-<div id="pie"><span id="web">konte.es</span><div id="sigue">→</div></div>
-<script src="posts.js"></script>
+<div id="pie"><div id="marca"><img src="../../public/img/logo-konte.png" alt=""><span>konte</span></div><div id="web">konte.es</div></div>
 <script>
-const q = new URLSearchParams(location.search);
-const p = POSTS[Number(q.get('n') || 1) - 1];
-const k = Number(q.get('d') || 1);
-const d = p.diapositivas[k - 1];
-const total = p.diapositivas.length;
-const v = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*(.+?)\*/g, '<em>$1</em>');
-const ICONOS = { crm: 'icon-crm.jpg', turnos: 'icon-turnos.jpg', qr: 'icon-tickets-qr.jpg', soporte: 'icon-soporte.jpg', inventario: 'icon-inventario.jpg',
-  erp: 'icon-erp.webp', fichaje: 'icon-fichaje.png', gimnasios: 'icon-gimnasios.png', produccion: 'icon-produccion.png',
-  automatizacion: 'icon-automatizacion.webp', idea: 'icon-idea.webp', plataforma: 'icon-plataforma.webp' };
-const T = {
-  portada: () => `${d.etiqueta ? `<div class="etiqueta">${v(d.etiqueta)}</div>` : ''}<h1>${v(d.titulo)}</h1>${d.sub ? `<div class="sub">${v(d.sub)}</div>` : ''}`,
-  texto: () => `<h2>${v(d.titulo)}</h2><div class="texto">${v(d.texto)}</div>`,
-  lista: () => `<h2>${v(d.titulo)}</h2><div class="${d.mal ? 'mal' : d.numerada ? '' : 'check'}">${d.items.map((x, i) => `<div class="item"><i>${d.numerada ? i + 1 : ''}</i><span>${v(x)}</span></div>`).join('')}</div>`,
-  comparar: () => `<h2>${v(d.titulo)}</h2><div class="cols"><div class="cab">${v(d.a)}</div><div class="cab b">${v(d.b)}</div>` +
-    d.filas.map(f => `<div class="celda a">${v(f[0])}</div><div class="celda b">${v(f[1])}</div>`).join('') + '</div>',
-  cierre: () => `<div class="fin"><img src="../../public/img/logo-konte.png" alt="Konte"><div class="t">${v(d.titulo)}</div>
-    <div class="g">${v(d.texto || 'Cuéntanos qué te pasa y te decimos cómo lo resolveríamos.')}</div><div class="url">konte.es</div>
-    <div class="lugar">Barcelona · España y Latinoamérica</div></div>`
+// Pantallas de ejemplo para el teléfono (datos inventados: la diapositiva dice «Ejemplo ilustrativo»)
+const PANTALLAS = {
+  citas: { c: 'Agenda · Martes 15', t: 'Hoy, 6 citas', filas: [['09:30', 'Laura M.', 'Limpieza dental', 'Confirmada', 'v'], ['10:15', 'Jordi P.', 'Revisión', 'Recordada', ''], ['11:00', 'Hueco libre', 'Ofrecido a lista de espera', 'Libre', 'r'], ['12:30', 'Ana R.', 'Ortodoncia', 'Confirmada', 'v'], ['16:00', 'Marc S.', 'Primera visita', 'Nueva', '']], boton: 'Nueva cita' },
+  crm: { c: 'Ventas · Esta semana', t: 'Seguimientos', filas: [['HOY', 'Talleres Vidal', 'Presupuesto enviado el lunes', 'Llamar', 'r'], ['HOY', 'Distribuciones Mar', 'Pidió segunda visita', 'Visita', ''], ['JUE', 'Clínica Sol', 'Esperando firma', 'Firma', ''], ['VIE', 'Grupo Norte', 'Nuevo contacto desde la web', 'Nuevo', 'v']], boton: 'Ver embudo' },
+  stock: { c: 'Almacén central', t: 'Stock', filas: [['', 'Tornillo M8 inox', 'Pasillo 3 · 1.240 uds', 'OK', 'v'], ['', 'Brida 110 mm', 'Pasillo 1 · 18 uds', 'Mínimo', 'r'], ['', 'Junta tórica 40', 'Furgoneta 2 · 60 uds', 'OK', 'v'], ['', 'Válvula 1/2"', 'Pasillo 5 · 7 uds', 'Pedir', 'r']], boton: 'Escanear código' },
+  panel: { c: 'Panel de dirección', t: 'Noviembre', kpis: [['Ventas', '48.200 €'], ['Por cobrar', '6.950 €'], ['Pedidos', '132'], ['Margen', '31 %']], barras: [40, 55, 48, 62, 58, 70, 66, 80], filas: [['', 'Cobro vencido', 'Reformas Pla · 1.200 €', 'Avisar', 'r']] },
+  ticket: { c: 'Soporte técnico', t: 'Incidencias', filas: [['#214', 'Caldera sin presión', 'Hotel Mar · vence en 2 h', 'Urgente', 'r'], ['#213', 'Revisión anual', 'Oficinas Gràcia · Pau', 'Asignada', ''], ['#211', 'Fuga en baño', 'Cliente particular', 'Resuelta', 'v']], boton: 'Nuevo parte' },
+  fichaje: { c: 'Equipo · Hoy', t: 'Control horario', kpis: [['Entrada', '08:02'], ['Horas hoy', '6 h 14 min']], filas: [['', 'Marta G.', 'Tienda Centro', 'Trabajando', 'v'], ['', 'Óscar L.', 'Almacén', 'Pausa', ''], ['', 'Irene F.', 'Vacaciones', 'Fuera', 'r']], boton: 'Fichar salida' },
 };
-document.body.className = d.tipo === 'portada' ? 'portada' : d.tipo === 'cierre' ? 'cierre' : '';
-if (d.tipo === 'portada' && d.icono && ICONOS[d.icono]) {
-  const ic = document.getElementById('icono'); ic.src = '../../public/img/icons/3d/' + ICONOS[d.icono]; ic.hidden = false;
-  document.body.classList.add('con-icono');
+function app(nombre) {
+  const p = PANTALLAS[nombre]; if (!p) return '';
+  const filas = (p.filas || []).map(f => `<div class="fila">${f[0] ? `<span class="h">${f[0]}</span>` : ''}<div class="tx"><b>${f[1]}</b><small>${f[2]}</small></div><span class="tag ${f[4]}">${f[3]}</span></div>`).join('');
+  const kpis = p.kpis ? `<div class="kpis">${p.kpis.map(k => `<div class="kpi"><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div>` : '';
+  const barras = p.barras ? `<div class="barras">${p.barras.map(b => `<i style="height:${b}%"></i>`).join('')}</div>` : '';
+  return `<div class="app"><div class="ac">${p.c}</div><div class="at">${p.t}</div>${kpis}${barras}${filas}${p.boton ? `<div class="boton">${p.boton}</div>` : ''}</div>`;
 }
-document.getElementById('cuerpo').innerHTML = '<div id="dentro">' + T[d.tipo]() + '</div>';
-document.getElementById('num').textContent = total > 1 && !['portada', 'cierre'].includes(d.tipo) ? `${k}/${total}` : '';
-if (k === total) document.getElementById('sigue').style.display = 'none';
-if (d.tipo === 'cierre') document.getElementById('pie').style.display = 'none';
-// Si el texto no cabe, se encoge hasta que quepa
-document.fonts.ready.then(() => {
-  const caja = document.getElementById('cuerpo'), dentro = document.getElementById('dentro');
-  const sobra = () => dentro.offsetHeight > caja.clientHeight + 2;
-  for (let i = 0; i < 30 && sobra(); i++) {
-    for (const el of caja.querySelectorAll('h1, h2, .sub, .texto, .item, .celda, .t, .g')) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * 0.95) + 'px';
+const movil = nombre => `<div class="movil"><img src="recursos/movil.png" alt=""><div class="pantalla">${app(nombre)}</div></div>`;
+// La pantalla interior se diseña a 390 px de ancho y se escala al tamaño del teléfono
+function escalarPantallas() { for (const s of document.querySelectorAll('.pantalla')) { const a = s.querySelector('.app'); if (a) a.style.transform = `scale(${s.clientWidth / 390})`; } }
+
+const q = new URLSearchParams(location.search);
+const s = document.createElement('script'); s.src = q.get('src') || 'posts.js';
+s.onload = () => {
+  const p = POSTS[Number(q.get('n') || 1) - 1];
+  const k = Number(q.get('d') || 1);
+  const d = p.diapositivas[k - 1];
+  const total = p.diapositivas.length;
+  const v = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  const T = {
+    portada: () => `${d.etiqueta ? `<div><span class="etiqueta">${v(d.etiqueta)}</span></div>` : ''}<h1>${v(d.titulo)}</h1>${d.sub ? `<div class="sub">${v(d.sub)}</div>` : ''}`,
+    texto: () => `<h2>${v(d.titulo)}</h2><div class="texto">${v(d.texto)}</div>`,
+    lista: () => `<h2>${v(d.titulo)}</h2><div class="${d.mal ? 'mal' : d.numerada ? '' : 'check'}">${d.items.map((x, i) => `<div class="item"><i>${d.numerada ? i + 1 : ''}</i><span>${v(x)}</span></div>`).join('')}</div>`,
+    comparar: () => `<h2>${v(d.titulo)}</h2><div class="cols"><div class="cab">${v(d.a)}</div><div class="cab b">${v(d.b)}</div>` +
+      d.filas.map(f => `<div class="celda a">${v(f[0])}</div><div class="celda b">${v(f[1])}</div>`).join('') + '</div>',
+    movil: () => `<h2>${v(d.titulo)}</h2><div class="con-movil">${movil(d.pantalla)}<div class="datos">${d.datos.map(x => `<div class="dato"><b>${v(x[0])}</b>${x[1] ? `<span>${v(x[1])}</span>` : ''}</div>`).join('')}</div></div><div class="nota">Ejemplo ilustrativo.</div>`,
+    cierre: () => `<div class="fin"><img src="../../public/img/logo-konte.png" alt="Konte"><div class="t">${v(d.titulo)}</div>
+      <div class="g">${v(d.texto || 'Cuéntanos qué te pasa y te decimos cómo lo resolveríamos.')}</div><div class="url">konte.es</div>
+      <div class="lugar">Barcelona · España y Latinoamérica</div></div>`
+  };
+  // Portada clara; las del medio, oscuras; el cierre, azul. Se puede forzar con tema: 'claro' | 'oscuro'
+  const tema = d.tipo === 'cierre' ? 'cierre' : d.tema || (d.tipo === 'portada' ? 'claro' : 'oscuro');
+  document.body.className = [d.tipo, tema === 'claro' ? '' : tema, k % 2 ? '' : 'k-arriba'].join(' ');
+  if (d.foto) {
+    const f = document.createElement('div'); f.id = 'foto';
+    f.innerHTML = `<img src="fotos/${d.foto}" alt="">`; document.body.classList.add('con-foto');
+    document.body.prepend(f);
   }
-  window.CABE = !sobra();
-  window.LISTO = true;
-});
+  if (d.tipo === 'portada' && d.pantalla) {
+    document.body.classList.add('tiene-movil');
+    const m = document.createElement('div'); m.id = 'movil-portada'; m.innerHTML = movil(d.pantalla);
+    document.body.appendChild(m);
+  }
+  document.getElementById('cuerpo').innerHTML = '<div id="dentro">' + T[d.tipo]() + '</div>';
+  document.getElementById('num').textContent = total > 1 && !['portada', 'cierre'].includes(d.tipo) ? `${k}/${total}` : '';
+  document.fonts.ready.then(() => {
+    escalarPantallas();
+    const caja = document.getElementById('cuerpo'), dentro = document.getElementById('dentro');
+    const sobra = () => dentro.offsetHeight > caja.clientHeight + 2;
+    for (let i = 0; i < 30 && sobra(); i++) {
+      for (const el of caja.querySelectorAll('h1, h2, .sub, .texto, .item, .celda, .t, .g, .dato b, .dato span')) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * 0.95) + 'px';
+    }
+    window.CABE = !sobra();
+    window.LISTO = true;
+  });
+};
+document.head.appendChild(s);
 </script>
 </body>
 </html>

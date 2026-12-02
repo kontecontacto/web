@@ -10,8 +10,8 @@ export const RAIZ = path.resolve(DIR, '..', '..');
 export const SALIDA = path.join(RAIZ, 'public', 'marketing', 'redes'); // se sirve en https://www.konte.es/marketing/redes/
 export const WEB = 'https://www.konte.es';
 
-export function leerPosts() {
-  const codigo = fs.readFileSync(path.join(DIR, 'posts.js'), 'utf8');
+export function leerPosts(archivo = 'posts.js') {
+  const codigo = fs.readFileSync(path.join(DIR, archivo), 'utf8');
   return vm.runInNewContext(codigo + '\n;POSTS', {});
 }
 
@@ -33,8 +33,8 @@ export const textoInstagram = p => [...p.ig, 'Más en konte.es (enlace en la bio
 export const textoLinkedin = p => [...p.li, 'Más en https://www.konte.es', p.hashtags.slice(0, 3).join(' ')].map(limpio).join('\n\n');
 
 const PROHIBIDO = [/!/, /¡/, /\p{Extended_Pictographic}/u, /siguiente nivel/i, /revolucion/i, /descubre c[oó]mo/i, /optimiza tus/i, /\bvende m[aá]s\b/i, /\blleva tu negocio\b/i, /\bgarantizad/i];
-const TIPOS = ['portada', 'texto', 'lista', 'comparar', 'cierre'];
-const ICONOS = ['crm', 'turnos', 'qr', 'soporte', 'inventario', 'erp', 'fichaje', 'gimnasios', 'produccion', 'automatizacion', 'idea', 'plataforma'];
+const TIPOS = ['portada', 'texto', 'lista', 'comparar', 'movil', 'cierre'];
+const PANTALLAS = ['citas', 'crm', 'stock', 'panel', 'ticket', 'fichaje']; // las define plantilla.html
 
 /** Devuelve la lista de problemas de una publicación (vacía si cumple). */
 export function validar(p) {
@@ -50,11 +50,14 @@ export function validar(p) {
     if (!d.titulo) e.push(`${n}: falta el título`);
     if (d.tipo === 'portada' && limpio(d.titulo).split(/\s+/).length > 9) e.push(`${n}: portada de 9 palabras como mucho`);
     if (d.tipo !== 'portada' && d.tipo !== 'cierre' && limpio(d.titulo).length > 48) e.push(`${n}: título de menos de 48 caracteres`);
-    if (d.icono && !ICONOS.includes(d.icono)) e.push(`${n}: icono desconocido ${d.icono}`);
+    if (d.icono) e.push(`${n}: los iconos 3D ya no se usan (pon foto o pantalla)`);
+    if (d.foto && !fs.existsSync(path.join(DIR, 'fotos', d.foto))) e.push(`${n}: no existe fotos/${d.foto}`);
+    if ((d.pantalla || d.tipo === 'movil') && !PANTALLAS.includes(d.pantalla)) e.push(`${n}: pantalla desconocida ${d.pantalla}`);
+    if (d.tipo === 'movil' && (!d.datos || d.datos.length < 2 || d.datos.length > 3 || d.datos.some(x => limpio(x[0]).length > 24 || limpio(x[1]).length > 45))) e.push(`${n}: 2 o 3 datos (título de menos de 24 caracteres, detalle de menos de 45)`);
     if (d.texto && limpio(d.texto).length > 230) e.push(`${n}: texto de menos de 230 caracteres`);
     if (d.tipo === 'lista' && (!d.items || d.items.length < 2 || d.items.length > 4 || d.items.some(x => limpio(x).length > 40))) e.push(`${n}: lista de 2 a 4 puntos de menos de 40 caracteres`);
     if (d.tipo === 'comparar' && (!d.filas || d.filas.length < 2 || d.filas.length > 4)) e.push(`${n}: de 2 a 4 filas`);
-    for (const x of [d.titulo, d.sub, d.texto, d.etiqueta, ...(d.items || []), ...(d.filas || []).flat()])
+    for (const x of [d.titulo, d.sub, d.texto, d.etiqueta, ...(d.items || []), ...(d.filas || []).flat(), ...(d.datos || []).flat()])
       if (x && PROHIBIDO.some(r => r.test(x))) e.push(`${n}: frase o signo prohibido en «${x}»`);
   });
   for (const red of ['ig', 'li']) {

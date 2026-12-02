@@ -3,8 +3,9 @@
 //
 // Cada publicación: archivo (nombre corto), pilar, diapositivas, ig (párrafos de Instagram), li (párrafos de LinkedIn), hashtags (3 a 5).
 // Diapositivas (las reglas están en comun.mjs):
-//   { tipo: 'portada', titulo, sub?, etiqueta?, icono? }   9 palabras como mucho; icono 3D: crm turnos qr soporte inventario erp
-//                                                          fichaje gimnasios produccion automatizacion idea plataforma
+//   { tipo: 'portada', titulo, sub?, etiqueta?, foto?, pantalla? }  9 palabras como mucho; foto: archivo de fotos/ (blanco y negro,
+//                                                          sale velada); pantalla: teléfono asomando (citas crm stock panel ticket fichaje)
+//   { tipo: 'movil', titulo, pantalla, datos }             el teléfono con la pantalla y 2 o 3 datos al lado: [['Título', 'detalle'], …]
 //   { tipo: 'texto', titulo, texto }
 //   { tipo: 'lista', titulo, items, mal?, numerada? }      2 a 4 puntos
 //   { tipo: 'comparar', titulo, a, b, filas }              así no / así sí
@@ -15,7 +16,7 @@ const POSTS = [
   // 1
   { archivo: 'excel-que-nadie-entiende', pilar: 'problema',
     diapositivas: [
-      { tipo: 'portada', titulo: 'El Excel que *solo entiende* una persona', icono: 'erp' },
+      { tipo: 'portada', titulo: 'El Excel que *solo entiende* una persona', foto: 'socios.jpg' },
       { tipo: 'lista', mal: true, titulo: 'Señales de que ya no da más', items: ['Tres versiones del mismo archivo', 'Fórmulas que nadie se atreve a tocar', 'Si esa persona falta, todo para'] },
       { tipo: 'texto', titulo: 'Qué hacer', texto: 'Apunta qué datos entran, quién los toca y qué informe sale. Con eso ya tienes *el plano* de un sistema que no depende de una sola persona.' },
       { tipo: 'cierre', titulo: 'Convertimos tu Excel en un sistema de verdad' }
@@ -27,7 +28,7 @@ const POSTS = [
   // 2
   { archivo: 'crm-a-medida-que-incluye', pilar: 'solucion',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Qué debería hacer *tu CRM*', sub: 'Lo mínimo para que el equipo comercial lo use de verdad.', icono: 'crm' },
+      { tipo: 'portada', titulo: 'Qué debería hacer *tu CRM*', sub: 'Lo mínimo para que el equipo comercial lo use de verdad.', pantalla: 'crm' },
       { tipo: 'lista', titulo: 'Lo imprescindible', items: ['Ficha de cada cliente', 'Embudo de ventas visual', 'Avisos de seguimiento', 'Presupuesto en PDF en un clic'] },
       { tipo: 'texto', titulo: 'Lo que marca la diferencia', texto: 'Que los contactos de tu web y tus anuncios *entren solos* y se asignen al comercial que toca. Si hay que copiarlos a mano, alguno se pierde.' },
       { tipo: 'cierre', titulo: 'Un CRM hecho con tus etapas y tus nombres' }
@@ -39,7 +40,7 @@ const POSTS = [
   // 3
   { archivo: 'turnero-gratis', pilar: 'gratis',
     diapositivas: [
-      { tipo: 'portada', etiqueta: 'Gratis · sin instalar', titulo: 'Un turnero *gratis* para tu negocio', sub: 'Tu TV llama los turnos y los anuncia por voz.', icono: 'turnos' },
+      { tipo: 'portada', etiqueta: 'Gratis · sin instalar', titulo: 'Un turnero *gratis* para tu negocio', sub: 'Tu TV llama los turnos y los anuncia por voz.', foto: 'tienda.jpg' },
       { tipo: 'lista', numerada: true, titulo: 'Cómo se usa', items: ['Abres el enlace en el ordenador', 'Pones la pantalla en la TV', 'Llamas el turno con un clic'] },
       { tipo: 'cierre', titulo: 'Pruébalo hoy en konte.es', texto: 'Busca «turnero online gratis» en la web. Sin descargar nada.' }
     ],
@@ -50,7 +51,7 @@ const POSTS = [
   // 4
   { archivo: 'mito-software-a-medida-caro', pilar: 'mito',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Mito: el software a medida es *carísimo*', icono: 'idea' },
+      { tipo: 'portada', titulo: 'Mito: el software a medida es *carísimo*', foto: 'gerente.jpg' },
       { tipo: 'texto', titulo: 'Depende de dónde se monte', texto: 'Un sistema sobre Google Sheets y Apps Script cuesta *entre 300 € y 8.000 €*, con 0 € al mes. Uno en la nube va con pago único más una cuota mensual.' },
       { tipo: 'comparar', titulo: 'Lo que de verdad cuesta', a: 'Programa genérico', b: 'A medida', filas: [['Pagas por usuario cada mes', 'Pagas lo que se construye'], ['Te adaptas tú', 'Se adapta a ti']] },
       { tipo: 'cierre', titulo: 'Te decimos qué opción encaja con tu caso' }
@@ -62,9 +63,9 @@ const POSTS = [
   // 5
   { archivo: 'citas-por-whatsapp', pilar: 'problema',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Das las citas por *WhatsApp*', sub: 'Y a final de semana nadie sabe quién vino.', icono: 'turnos' },
+      { tipo: 'portada', titulo: 'Das las citas por *WhatsApp*', sub: 'Y a final de semana nadie sabe quién vino.', foto: 'clinica.jpg' },
       { tipo: 'lista', mal: true, titulo: 'Lo que se pierde', items: ['Mensajes sin contestar de noche', 'Citas duplicadas', 'Ausencias sin aviso'] },
-      { tipo: 'texto', titulo: 'La alternativa', texto: 'Un enlace donde el cliente elige el hueco libre, recibe un *recordatorio* y puede cambiar la cita él solo. Tú solo miras la agenda.' },
+      { tipo: 'movil', pantalla: 'citas', titulo: 'La *alternativa*', datos: [['Reserva sola', 'El cliente elige el hueco libre.'], ['Recordatorio', 'Llega el día antes, sin escribir tú.'], ['Cambios', 'El hueco se libera y se ofrece a otro.']] },
       { tipo: 'cierre', titulo: 'Sistemas de citas con tu agenda y tus servicios' }
     ],
     ig: ['WhatsApp está bien para hablar con clientes, pero como agenda se queda corto.', '¿Cuántos mensajes de citas contestas al día? Cuéntanoslo.'],
@@ -74,7 +75,7 @@ const POSTS = [
   // 6
   { archivo: 'antes-de-pedir-presupuesto', pilar: 'guia',
     diapositivas: [
-      { tipo: 'portada', titulo: '4 cosas antes de pedir *un presupuesto* de software', icono: 'idea' },
+      { tipo: 'portada', titulo: '4 cosas antes de pedir *un presupuesto* de software', foto: 'socios.jpg' },
       { tipo: 'lista', numerada: true, titulo: 'Prepara esto', items: ['Qué tarea te quita más horas', 'Quién lo va a usar', 'Qué usas hoy (Excel, papel…)', 'Qué informe quieres ver'] },
       { tipo: 'texto', titulo: 'Por qué ayuda', texto: 'Con esas cuatro respuestas el presupuesto se ajusta a *tu problema*, no a una lista de funciones que quizá nunca uses.' },
       { tipo: 'cierre', titulo: 'Te ayudamos a ordenarlo en una llamada' }
@@ -86,7 +87,7 @@ const POSTS = [
   // 7
   { archivo: 'entradas-qr-sin-comisiones', pilar: 'solucion',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Entradas con QR *sin comisiones* de terceros', icono: 'qr' },
+      { tipo: 'portada', titulo: 'Entradas con QR *sin comisiones* de terceros' },
       { tipo: 'lista', titulo: 'Cómo funciona', items: ['Venta en tu propia web', 'QR único en cada entrada', 'Escaneo con cualquier móvil', 'Funciona sin cobertura'] },
       { tipo: 'texto', titulo: 'Y al terminar', texto: 'Ves cuántos entraron, a qué hora y quién no vino. *Los datos son tuyos*, no de la plataforma.' },
       { tipo: 'cierre', titulo: 'Tu sistema de entradas, con tu marca' }
@@ -98,7 +99,7 @@ const POSTS = [
   // 8
   { archivo: 'google-sheets-o-nube', pilar: 'guia',
     diapositivas: [
-      { tipo: 'portada', titulo: '¿Google Sheets o *la nube*?', sub: 'Cuándo conviene cada una.', icono: 'plataforma' },
+      { tipo: 'portada', titulo: '¿Google Sheets o *la nube*?', sub: 'Cuándo conviene cada una.' },
       { tipo: 'comparar', titulo: 'Depende de esto', a: 'Google Sheets', b: 'Nube', filas: [['Equipo pequeño', 'Muchos usuarios a la vez'], ['0 € al mes', 'Cuota mensual'], ['Uso interno', 'Clientes que entran a la app']] },
       { tipo: 'texto', titulo: 'La buena noticia', texto: 'Se puede *empezar en Google* y pasar a la nube cuando el negocio lo pida, sin perder los datos.' },
       { tipo: 'cierre', titulo: 'Hacemos las dos cosas, y te decimos cuál' }
@@ -110,9 +111,9 @@ const POSTS = [
   // 9
   { archivo: 'stock-que-no-cuadra', pilar: 'problema',
     diapositivas: [
-      { tipo: 'portada', titulo: 'El stock del sistema *no cuadra* con el almacén', icono: 'inventario' },
+      { tipo: 'portada', titulo: 'El stock del sistema *no cuadra* con el almacén', foto: 'almacen.jpg' },
       { tipo: 'lista', mal: true, titulo: 'Casi siempre es por', items: ['Salidas que no se apuntan', 'Recuentos en papel', 'Traspasos entre sedes'] },
-      { tipo: 'texto', titulo: 'Cómo se arregla', texto: 'Que cada movimiento se registre *en el momento*, escaneando con el móvil. Si apuntarlo cuesta un segundo, se apunta.' },
+      { tipo: 'movil', pantalla: 'stock', titulo: 'Cómo *se arregla*', datos: [['Escanear', 'Cada movimiento, en el momento.'], ['Por ubicación', 'Pasillo, sede o furgoneta.'], ['Avisos', 'Cuando algo baja del mínimo.']] },
       { tipo: 'cierre', titulo: 'Inventario con escáner desde el móvil' }
     ],
     ig: ['Si apuntar una salida cuesta más que hacerla, nadie la apunta. Ahí empieza el descuadre.', '¿Cada cuánto hacéis recuento? Cuéntanos.'],
@@ -122,7 +123,7 @@ const POSTS = [
   // 10
   { archivo: 'plantilla-crm-gratis', pilar: 'gratis',
     diapositivas: [
-      { tipo: 'portada', etiqueta: 'Descarga gratis', titulo: 'Una *plantilla de CRM* para empezar hoy', sub: 'Clientes, oportunidades y seguimientos en una hoja.', icono: 'crm' },
+      { tipo: 'portada', etiqueta: 'Descarga gratis', titulo: 'Una *plantilla de CRM* para empezar hoy', sub: 'Clientes, oportunidades y seguimientos en una hoja.' },
       { tipo: 'lista', titulo: 'Qué trae', items: ['Lista de clientes', 'Embudo por etapas', 'Fechas de seguimiento'] },
       { tipo: 'cierre', titulo: 'Descárgala en konte.es', texto: 'Busca «plantilla CRM gratis». Y cuando se te quede corta, hablamos.' }
     ],
@@ -133,7 +134,7 @@ const POSTS = [
   // 11
   { archivo: 'fichaje-obligatorio', pilar: 'solucion',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Fichar *sin papel* y sin máquinas caras', icono: 'fichaje' },
+      { tipo: 'portada', titulo: 'Fichar *sin papel* y sin máquinas caras', pantalla: 'fichaje' },
       { tipo: 'lista', titulo: 'Tres formas de fichar', items: ['Desde el móvil', 'Con un QR en el centro', 'En una tableta en la entrada'] },
       { tipo: 'texto', titulo: 'Y además', texto: 'Vacaciones y ausencias se piden desde la app y el informe mensual sale *solo*, listo para revisar.' },
       { tipo: 'cierre', titulo: 'Control horario adaptado a tus turnos' }
@@ -145,7 +146,7 @@ const POSTS = [
   // 12
   { archivo: 'automatizar-tareas-repetidas', pilar: 'guia',
     diapositivas: [
-      { tipo: 'portada', titulo: '3 tareas que puedes *automatizar* esta semana', icono: 'automatizacion' },
+      { tipo: 'portada', titulo: '3 tareas que puedes *automatizar* esta semana', foto: 'gerente.jpg' },
       { tipo: 'lista', numerada: true, titulo: 'Empieza por aquí', items: ['Formulario web que llega a una hoja', 'Aviso por email al vencer algo', 'Informe semanal que se envía solo'] },
       { tipo: 'texto', titulo: 'La regla', texto: 'Si haces lo mismo *más de una vez por semana* y siempre igual, probablemente se puede automatizar.' },
       { tipo: 'cierre', titulo: 'Automatizamos Google Sheets con Apps Script' }
@@ -157,7 +158,7 @@ const POSTS = [
   // 13
   { archivo: 'incidencias-por-email', pilar: 'problema',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Las incidencias llegan por email *y se pierden*', icono: 'soporte' },
+      { tipo: 'portada', titulo: 'Las incidencias llegan por email *y se pierden*', pantalla: 'ticket' },
       { tipo: 'comparar', titulo: 'La diferencia', a: 'Bandeja de email', b: 'Sistema de tickets', filas: [['¿Quién se encarga?', 'Asignado a un técnico'], ['¿Cuánto lleva abierta?', 'Aviso antes del plazo'], ['El cliente llama a preguntar', 'El cliente ve el estado']] },
       { tipo: 'cierre', titulo: 'Tickets de soporte con tus plazos y tus técnicos' }
     ],
@@ -168,7 +169,7 @@ const POSTS = [
   // 14
   { archivo: 'mito-programa-generico', pilar: 'mito',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Mito: «Ya hay un programa *para eso*»', icono: 'idea' },
+      { tipo: 'portada', titulo: 'Mito: «Ya hay un programa *para eso*»', foto: 'tienda.jpg' },
       { tipo: 'texto', titulo: 'A veces es verdad', texto: 'Si tu proceso es estándar, un programa del mercado puede bastar. Pero si cada semana haces *apaños en Excel* para cubrir lo que no hace, no encaja.' },
       { tipo: 'lista', titulo: 'Señales de que no encaja', items: ['Exportas para rehacer informes', 'Pagas usuarios que no lo usan', 'Llevas lo importante aparte'] },
       { tipo: 'cierre', titulo: 'Te decimos con sinceridad si te hace falta' }
@@ -180,9 +181,9 @@ const POSTS = [
   // 15
   { archivo: 'panel-de-direccion', pilar: 'solucion',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Tus números del mes *en el móvil*', sub: 'Sin esperar a que alguien prepare el informe.', icono: 'erp' },
+      { tipo: 'portada', titulo: 'Tus números del mes *en el móvil*', sub: 'Sin esperar a que alguien prepare el informe.', foto: 'gerente.jpg' },
       { tipo: 'lista', titulo: 'Lo que suele pedir un gerente', items: ['Ventas y previsión', 'Cobros pendientes', 'Margen por producto', 'Producción del día'] },
-      { tipo: 'texto', titulo: 'De dónde salen', texto: 'De los datos que tu equipo *ya introduce*. El panel solo los junta y los pone al día solos.' },
+      { tipo: 'movil', pantalla: 'panel', titulo: 'Un panel *así*', datos: [['Al día', 'Con lo que tu equipo ya introduce.'], ['En el móvil', 'Sin esperar a fin de mes.'], ['Alertas', 'Cobros vencidos a la vista.']] },
       { tipo: 'cierre', titulo: 'Cuadros de mando con tus indicadores' }
     ],
     ig: ['Si para saber cómo va el mes tienes que pedir un informe, llegas tarde.', '¿Qué número miras primero cada mañana?'],
@@ -192,7 +193,7 @@ const POSTS = [
   // 16
   { archivo: 'gimnasio-sin-papel', pilar: 'sector',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Gimnasios y entrenadores: *menos papeles*', icono: 'gimnasios' },
+      { tipo: 'portada', titulo: 'Gimnasios y entrenadores: *menos papeles*', foto: 'gimnasio.jpg' },
       { tipo: 'lista', titulo: 'Lo que se puede llevar en una app', items: ['Reservas de clases', 'Cuotas y bonos', 'Rutinas de cada alumno', 'Asistencia'] },
       { tipo: 'texto', titulo: 'Para el alumno', texto: 'Reserva desde el móvil, ve su rutina y recibe un aviso si se libera plaza. *Menos mensajes* para ti.' },
       { tipo: 'cierre', titulo: 'Apps para gimnasios y entrenadores personales' }
@@ -204,9 +205,9 @@ const POSTS = [
   // 17
   { archivo: 'presupuestos-que-no-se-siguen', pilar: 'problema',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Mandas el presupuesto *y no vuelves a llamar*' },
+      { tipo: 'portada', titulo: 'Mandas el presupuesto *y no vuelves a llamar*', foto: 'socios.jpg' },
       { tipo: 'texto', titulo: 'Pasa en casi todas las empresas', texto: 'El presupuesto sale, el cliente no contesta y nadie se acuerda de insistir. No es falta de ganas: es que *nada te avisa*.' },
-      { tipo: 'lista', titulo: 'Lo que ayuda', items: ['Fecha de seguimiento al enviarlo', 'Aviso el día que toca', 'Estado visible para todos'] },
+      { tipo: 'movil', pantalla: 'crm', titulo: 'Lo que *ayuda*', datos: [['Fecha de seguimiento', 'Al enviar cada presupuesto.'], ['Aviso', 'El día que toca llamar.'], ['A la vista', 'El estado de cada uno, para todos.']] },
       { tipo: 'cierre', titulo: 'CRM que te recuerda cada seguimiento' }
     ],
     ig: ['Muchos presupuestos no se pierden por precio: se pierden porque nadie volvió a llamar.', '¿Cuántos tienes ahora sin respuesta?'],
@@ -216,7 +217,7 @@ const POSTS = [
   // 18
   { archivo: 'produccion-trazabilidad', pilar: 'sector',
     diapositivas: [
-      { tipo: 'portada', titulo: '¿Sabes *qué lote* lleva cada pedido?', icono: 'produccion' },
+      { tipo: 'portada', titulo: '¿Sabes *qué lote* lleva cada pedido?', foto: 'produccion.jpg' },
       { tipo: 'texto', titulo: 'Por qué importa', texto: 'Si un cliente reclama, necesitas saber en minutos qué materia prima se usó, quién lo fabricó y *a quién más* se envió ese lote.' },
       { tipo: 'lista', titulo: 'Qué registrar', items: ['Lote de cada materia prima', 'Orden de fabricación', 'Quién y cuándo', 'Pedido de destino'] },
       { tipo: 'cierre', titulo: 'Producción y trazabilidad, desde la planta' }
@@ -240,7 +241,7 @@ const POSTS = [
   // 20
   { archivo: 'como-trabajamos', pilar: 'solucion',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Cómo hacemos *un sistema* a medida', icono: 'plataforma' },
+      { tipo: 'portada', titulo: 'Cómo hacemos *un sistema* a medida', foto: 'socios.jpg' },
       { tipo: 'lista', numerada: true, titulo: 'Paso a paso', items: ['Llamada para entender el problema', 'Propuesta y precio cerrado', 'Primera versión para probar', 'Ajustes y puesta en marcha'] },
       { tipo: 'texto', titulo: 'Por fases', texto: 'Empezamos por *lo que más duele* y añadimos el resto después, sin tirar nada de lo hecho.' },
       { tipo: 'cierre', titulo: 'Cuéntanos tu caso, sin compromiso' }
@@ -252,7 +253,7 @@ const POSTS = [
   // 21
   { archivo: 'ia-o-automatizacion', pilar: 'mito',
     diapositivas: [
-      { tipo: 'portada', titulo: '¿Necesitas IA o solo *automatizar*?', icono: 'automatizacion' },
+      { tipo: 'portada', titulo: '¿Necesitas IA o solo *automatizar*?' },
       { tipo: 'comparar', titulo: 'No es lo mismo', a: 'Automatizar', b: 'IA', filas: [['Reglas fijas', 'Interpreta texto o imágenes'], ['Siempre igual', 'Puede equivocarse'], ['Barato de mantener', 'Coste por uso']] },
       { tipo: 'texto', titulo: 'Nuestro consejo', texto: 'Primero *automatiza* lo repetitivo. Usa IA solo donde hay que leer, resumir o clasificar algo que cambia.' },
       { tipo: 'cierre', titulo: 'Te ayudamos a elegir lo que de verdad necesitas' }
@@ -264,7 +265,7 @@ const POSTS = [
   // 22
   { archivo: 'clinicas-y-talleres', pilar: 'sector',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Clínicas y talleres: *el historial* de cada cliente', icono: 'crm' },
+      { tipo: 'portada', titulo: 'Clínicas y talleres: *el historial* de cada cliente', foto: 'taller.jpg' },
       { tipo: 'texto', titulo: 'Lo que pide el cliente', texto: 'Que sepas qué le hiciste la última vez sin preguntarle. En una clínica es el tratamiento; en un taller, *la última revisión*.' },
       { tipo: 'lista', titulo: 'Y lo que ganas tú', items: ['Avisos de próxima revisión', 'Presupuestos con historial', 'Menos llamadas perdidas'] },
       { tipo: 'cierre', titulo: 'CRM para clínicas y talleres' }
@@ -276,7 +277,7 @@ const POSTS = [
   // 23
   { archivo: 'datos-en-cinco-sitios', pilar: 'problema',
     diapositivas: [
-      { tipo: 'portada', titulo: 'El mismo dato *escrito en cinco sitios*', icono: 'erp' },
+      { tipo: 'portada', titulo: 'El mismo dato *escrito en cinco sitios*', foto: 'tienda.jpg' },
       { tipo: 'lista', mal: true, titulo: 'Un pedido típico', items: ['Email del cliente', 'Excel de pedidos', 'Albarán en papel', 'Programa de facturas'] },
       { tipo: 'texto', titulo: 'El coste oculto', texto: 'Cada copia es tiempo y una ocasión para *equivocarse*. Un sistema único escribe el dato una vez y lo usa en todas partes.' },
       { tipo: 'cierre', titulo: 'ERP a medida, por módulos' }
@@ -288,7 +289,7 @@ const POSTS = [
   // 24
   { archivo: 'latinoamerica-remoto', pilar: 'solucion',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Desde Barcelona *para toda Latinoamérica*', sub: 'Proyectos en remoto, en tu idioma y en tu horario.', icono: 'plataforma' },
+      { tipo: 'portada', titulo: 'Desde Barcelona *para toda Latinoamérica*', sub: 'Proyectos en remoto, en tu idioma y en tu horario.' },
       { tipo: 'lista', titulo: 'Cómo trabajamos a distancia', items: ['Videollamadas en tu horario', 'Pruebas con tus datos reales', 'Soporte por WhatsApp'] },
       { tipo: 'cierre', titulo: 'Escríbenos desde cualquier país' }
     ],
@@ -299,9 +300,9 @@ const POSTS = [
   // 25
   { archivo: 'recordatorios-ausencias', pilar: 'guia',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Menos ausencias con *un buen recordatorio*', icono: 'turnos' },
+      { tipo: 'portada', titulo: 'Menos ausencias con *un buen recordatorio*', foto: 'clinica.jpg' },
       { tipo: 'lista', numerada: true, titulo: 'Cómo debería ser', items: ['Llega el día antes', 'Dice hora, sitio y servicio', 'Permite cambiar con un clic'] },
-      { tipo: 'texto', titulo: 'El detalle que más ayuda', texto: 'Que cambiar la cita sea *más fácil* que no presentarse. Así el hueco se libera y lo aprovecha otro.' },
+      { tipo: 'movil', pantalla: 'citas', titulo: 'El detalle que *más ayuda*', datos: [['Cambiar es fácil', 'Más fácil que no presentarse.'], ['Hueco libre', 'Lo aprovecha la lista de espera.']] },
       { tipo: 'cierre', titulo: 'Recordatorios automáticos en tu sistema de citas' }
     ],
     ig: ['Una ausencia sin aviso es un hueco que ya no vas a llenar.', 'Guárdalo si trabajas con citas.'],
@@ -311,7 +312,7 @@ const POSTS = [
   // 26
   { archivo: 'apps-script-que-es', pilar: 'guia',
     diapositivas: [
-      { tipo: 'portada', titulo: 'Qué es *Apps Script* y por qué te interesa', icono: 'automatizacion' },
+      { tipo: 'portada', titulo: 'Qué es *Apps Script* y por qué te interesa' },
       { tipo: 'texto', titulo: 'En una frase', texto: 'Es el lenguaje que trae Google para *programar* Sheets, Gmail, Drive y Calendar. Viene incluido en tu cuenta.' },
       { tipo: 'lista', titulo: 'Qué se puede hacer', items: ['Enviar emails desde una hoja', 'Crear PDF con tus datos', 'Formularios y paneles propios'] },
       { tipo: 'cierre', titulo: 'Sistemas sobre Google, sin cuota mensual' }
@@ -323,7 +324,7 @@ const POSTS = [
   // 27
   { archivo: 'una-pregunta-para-empezar', pilar: 'problema',
     diapositivas: [
-      { tipo: 'portada', titulo: '¿Qué tarea *repites cada semana* y odias?', sub: 'Por ahí empieza casi todo sistema que funciona.' }
+      { tipo: 'portada', titulo: '¿Qué tarea *repites cada semana* y odias?', sub: 'Por ahí empieza casi todo sistema que funciona.', foto: 'gerente.jpg' }
     ],
     ig: ['Pregunta sencilla: ¿qué tarea repites cada semana y te gustaría no volver a hacer?', 'Respóndenos en comentarios. Las más repetidas, las explicamos en próximos posts.'],
     li: ['Una pregunta para empezar la semana: ¿qué tarea repites cada semana y te gustaría no volver a hacer?', 'Casi todos los sistemas que mejor funcionan empezaron por una respuesta a esta pregunta. Te leemos en comentarios.'],
@@ -332,9 +333,9 @@ const POSTS = [
   // 28
   { archivo: 'soporte-tecnico-movil', pilar: 'sector',
     diapositivas: [
-      { tipo: 'portada', titulo: 'El parte de trabajo, *desde el móvil*', icono: 'soporte' },
+      { tipo: 'portada', titulo: 'El parte de trabajo, *desde el móvil*', foto: 'taller.jpg' },
       { tipo: 'lista', titulo: 'Lo que el técnico apunta allí', items: ['Fotos del antes y el después', 'Materiales usados', 'Horas', 'Firma del cliente'] },
-      { tipo: 'texto', titulo: 'Y en la oficina', texto: 'El parte llega al momento, listo para *facturar*. Sin descifrar letras ni esperar al viernes.' },
+      { tipo: 'movil', pantalla: 'ticket', titulo: 'Y en la *oficina*', datos: [['Al momento', 'El parte llega cuando se cierra.'], ['Listo para facturar', 'Sin descifrar letras.']] },
       { tipo: 'cierre', titulo: 'Partes y tickets para equipos técnicos' }
     ],
     ig: ['Si los partes llegan en papel el viernes, la factura sale la semana siguiente.', 'Envíaselo a quien gestione técnicos.'],

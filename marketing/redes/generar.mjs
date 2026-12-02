@@ -8,7 +8,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { DIR, SALIDA, leerPosts, validar, base, imagenes, textoInstagram, textoLinkedin } from './comun.mjs';
 
-const POSTS = leerPosts();
+const arg0 = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
+const FUENTE = arg0('fuente') || 'posts.js';           // otro archivo de publicaciones, para pruebas
+const PLANTILLA = arg0('plantilla') || 'plantilla.html';
+const DESTINO = arg0('salida') ? path.resolve(arg0('salida')) : SALIDA;
+const POSTS = leerPosts(FUENTE);
 const arg = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const desde = Number(arg('desde') || 0);
 const solo = arg('solo') ? arg('solo').split(',').map(Number) : null;
@@ -26,7 +30,7 @@ POSTS.forEach((p, i) => {
 if (fallos.length) { console.error('No cumplen las reglas:\n  ' + fallos.join('\n  ')); process.exit(1); }
 if (process.argv.includes('--comprobar')) { console.log(`Las ${POSTS.length} publicaciones cumplen las reglas.`); process.exit(0); }
 
-fs.mkdirSync(SALIDA, { recursive: true });
+fs.mkdirSync(DESTINO, { recursive: true });
 const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'konte-redes-'));
 const puerto = 9480 + Math.floor(Math.random() * 40);
 const ch = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${puerto}`, `--user-data-dir=${perfil}`, '--hide-scrollbars',
@@ -43,19 +47,19 @@ try {
   const { result: { sessionId } } = await cmd('Target.attachToTarget', { targetId, flatten: true });
   const s = (m, x) => cmd(m, x, sessionId);
   await s('Emulation.setDeviceMetricsOverride', { width: 1080, height: 1350, deviceScaleFactor: 1, mobile: false });
-  const url = 'file:///' + path.join(DIR, 'plantilla.html').replace(/\\/g, '/');
+  const url = 'file:///' + path.join(DIR, PLANTILLA).replace(/\\/g, '/');
   const valor = async e => (await s('Runtime.evaluate', { expression: e, returnByValue: true })).result.result?.value;
   for (let i = 0; i < POSTS.length; i++) {
     if (!toca(i)) continue;
     const archivos = imagenes(POSTS[i], i);
     for (let k = 1; k <= archivos.length; k++) {
-      await s('Page.navigate', { url: `${url}?n=${i + 1}&d=${k}` });
+      await s('Page.navigate', { url: `${url}?n=${i + 1}&d=${k}&src=${FUENTE}` });
       for (let t = 0; t < 80; t++) { if (await valor('window.LISTO === true && [...document.images].every(x => x.complete)')) break; await esperar(100); }
       await esperar(200);
       if (!(await valor('window.CABE'))) noCaben.push(`${base(POSTS[i], i)} diapositiva ${k}`);
       let r; for (let z = 0; z < 5 && !r; z++) r = await Promise.race([s('Page.captureScreenshot', { format: 'jpeg', quality: 90, clip: { x: 0, y: 0, width: 1080, height: 1350, scale: 1 } }), esperar(8000).then(() => null)]);
       if (!r?.result) throw new Error('Chrome no devuelve la captura de ' + archivos[k - 1]);
-      fs.writeFileSync(path.join(SALIDA, archivos[k - 1]), Buffer.from(r.result.data, 'base64'));
+      fs.writeFileSync(path.join(DESTINO, archivos[k - 1]), Buffer.from(r.result.data, 'base64'));
     }
     hechas++;
   }
@@ -65,6 +69,6 @@ try {
 // Los textos, para revisarlos de un vistazo
 const md = ['# Textos de las publicaciones de Konte', ''].concat(POSTS.map((p, i) =>
   `## ${base(p, i)} · ${p.pilar}\n\n### Instagram\n\n${textoInstagram(p)}\n\n### LinkedIn\n\n${textoLinkedin(p)}\n`));
-fs.writeFileSync(path.join(DIR, 'textos.md'), md.join('\n'));
+if (FUENTE === 'posts.js') fs.writeFileSync(path.join(DIR, 'textos.md'), md.join('\n'));
 console.log(`hechas ${hechas} publicaciones en ${SALIDA}`);
 if (noCaben.length) { console.error('El texto no cabe (acórtalo):\n  ' + noCaben.join('\n  ')); process.exit(1); }
