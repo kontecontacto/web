@@ -12,7 +12,8 @@ Ejecuta `node marketing/redes/enviar.mjs estado`.
 2. Konte (Barcelona, trabaja con España y Latinoamérica) hace sistemas a medida para pymes: CRM, citas y turnos, entradas con QR, tickets de soporte, inventario con escáner, ERP por módulos, fichaje, producción y trazabilidad, apps para gimnasios, automatización de Google Sheets con Apps Script, apps y plataformas web. Herramientas gratis en la web: turnero online y plantilla de CRM.
 3. Reparte los pilares (`problema`, `guia`, `solucion`, `mito`, `sector`, `gratis`) y los temas: no repitas el tema de ninguna publicación anterior; busca otro ángulo o sector (restaurantes, academias, inmobiliarias, distribuidoras, asesorías, constructoras, ONG…).
 4. Reglas (las comprueba `generar.mjs`):
-   - De 1 a 4 diapositivas: portada primero y cierre al final. Portada de 9 palabras como mucho con una palabra clave entre `*asteriscos*`; pon `icono` cuando encaje.
+   - De 1 a 4 diapositivas: portada primero y cierre al final. Portada de 9 palabras como mucho con una palabra clave entre `*asteriscos*`.
+   - Casi todas las portadas llevan `foto` (una de las que hay en `marketing/redes/fotos/`, la que mejor encaje con el sector; no repitas la misma en dos publicaciones seguidas) o `pantalla` (el teléfono asomando). Usa una diapositiva `movil` (teléfono con pantalla y 2 o 3 datos al lado) en las publicaciones que expliquen una solución. Pantallas disponibles: citas, crm, stock, panel, ticket, fichaje.
    - Diapositivas del medio con valor real: el paso a paso, el error y cómo corregirlo, la comparación. Que alguien quiera guardarlo.
    - Honestidad: nada de cifras de resultados, porcentajes, testimonios ni clientes presentados como reales. Precios solo los de sistemas sobre Google (300 € a 8.000 €, 0 €/mes); de la nube, sin cifras («pago único más cuota mensual»).
    - Prohibido: signos de exclamación, emojis, «lleva tu negocio al siguiente nivel», «revoluciona», «descubre cómo», «optimiza tus…», «vende más».
