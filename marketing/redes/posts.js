@@ -1,0 +1,343 @@
+// Publicaciones de Konte para Instagram y LinkedIn. Cada una sale como carrusel (2 a 4 diapositivas) o imagen suelta (1).
+// Se añaden SIEMPRE al final: el número de orden forma parte del nombre de las imágenes.
+//
+// Cada publicación: archivo (nombre corto), pilar, diapositivas, ig (párrafos de Instagram), li (párrafos de LinkedIn), hashtags (3 a 5).
+// Diapositivas (las reglas están en comun.mjs):
+//   { tipo: 'portada', titulo, sub?, etiqueta?, icono? }   9 palabras como mucho; icono 3D: crm turnos qr soporte inventario erp
+//                                                          fichaje gimnasios produccion automatizacion idea plataforma
+//   { tipo: 'texto', titulo, texto }
+//   { tipo: 'lista', titulo, items, mal?, numerada? }      2 a 4 puntos
+//   { tipo: 'comparar', titulo, a, b, filas }              así no / así sí
+//   { tipo: 'cierre', titulo, texto? }                     la última si hay más de una
+// En los textos, *así* sale resaltado en azul. Honestidad: nada de cifras de resultados, testimonios ni clientes inventados
+// presentados como reales. Precios: solo los de sistemas sobre Google (300 € a 8.000 €, 0 €/mes); la nube, sin cifras.
+const POSTS = [
+  // 1
+  { archivo: 'excel-que-nadie-entiende', pilar: 'problema',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'El Excel que *solo entiende* una persona', icono: 'erp' },
+      { tipo: 'lista', mal: true, titulo: 'Señales de que ya no da más', items: ['Tres versiones del mismo archivo', 'Fórmulas que nadie se atreve a tocar', 'Si esa persona falta, todo para'] },
+      { tipo: 'texto', titulo: 'Qué hacer', texto: 'Apunta qué datos entran, quién los toca y qué informe sale. Con eso ya tienes *el plano* de un sistema que no depende de una sola persona.' },
+      { tipo: 'cierre', titulo: 'Convertimos tu Excel en un sistema de verdad' }
+    ],
+    ig: ['Casi todas las pymes tienen un Excel así: funciona, pero solo lo entiende quien lo hizo.', '¿Tienes uno? Cuéntanos en comentarios qué controla.'],
+    li: ['En casi todas las pymes hay una hoja de cálculo crítica que solo entiende una persona. Mientras esa persona está, todo funciona. Cuando se va de vacaciones, empiezan los problemas.', 'El primer paso para salir de ahí no es comprar un programa: es apuntar qué datos entran, quién los toca y qué informe tiene que salir. Ese plano es la base de cualquier sistema.', '¿En tu empresa hay un archivo así?'],
+    hashtags: ['#pymes', '#excel', '#gestionempresarial', '#digitalizacion'] },
+
+  // 2
+  { archivo: 'crm-a-medida-que-incluye', pilar: 'solucion',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Qué debería hacer *tu CRM*', sub: 'Lo mínimo para que el equipo comercial lo use de verdad.', icono: 'crm' },
+      { tipo: 'lista', titulo: 'Lo imprescindible', items: ['Ficha de cada cliente', 'Embudo de ventas visual', 'Avisos de seguimiento', 'Presupuesto en PDF en un clic'] },
+      { tipo: 'texto', titulo: 'Lo que marca la diferencia', texto: 'Que los contactos de tu web y tus anuncios *entren solos* y se asignen al comercial que toca. Si hay que copiarlos a mano, alguno se pierde.' },
+      { tipo: 'cierre', titulo: 'Un CRM hecho con tus etapas y tus nombres' }
+    ],
+    ig: ['Un CRM no sirve si el equipo no lo abre. Por eso conviene empezar por lo que de verdad se usa cada día.', 'Guárdalo para cuando revises tu forma de seguir a los clientes.'],
+    li: ['Muchos CRM se compran con decenas de funciones y acaban abandonados a los tres meses.', 'Lo que hace que un equipo comercial lo use es lo básico bien resuelto: la ficha del cliente, un embudo claro, avisos de seguimiento y presupuestos rápidos. Y, sobre todo, que los contactos de la web y de los anuncios entren solos.', 'En Konte hacemos CRM a medida con las etapas y los nombres que ya usa tu equipo.'],
+    hashtags: ['#crm', '#ventas', '#pymes', '#softwareamedida'] },
+
+  // 3
+  { archivo: 'turnero-gratis', pilar: 'gratis',
+    diapositivas: [
+      { tipo: 'portada', etiqueta: 'Gratis · sin instalar', titulo: 'Un turnero *gratis* para tu negocio', sub: 'Tu TV llama los turnos y los anuncia por voz.', icono: 'turnos' },
+      { tipo: 'lista', numerada: true, titulo: 'Cómo se usa', items: ['Abres el enlace en el ordenador', 'Pones la pantalla en la TV', 'Llamas el turno con un clic'] },
+      { tipo: 'cierre', titulo: 'Pruébalo hoy en konte.es', texto: 'Busca «turnero online gratis» en la web. Sin descargar nada.' }
+    ],
+    ig: ['Para carnicerías, farmacias, talleres o cualquier mostrador con cola: un turnero en el navegador que se ve en la TV.', 'Lo tienes en konte.es, en herramientas gratis. Envíaselo a quien tenga cola en su negocio.'],
+    li: ['Hemos publicado un turnero online gratuito: se abre en el navegador, se muestra en una TV de la sala de espera y anuncia cada turno por voz.', 'No hay que instalar nada ni comprar pantallas especiales. Está pensado para comercios y consultas pequeñas que hoy llaman los turnos a voz.', 'Lo encontrarás en konte.es, en la sección de herramientas gratis.'],
+    hashtags: ['#turnero', '#comercio', '#herramientasgratis', '#atencionalcliente'] },
+
+  // 4
+  { archivo: 'mito-software-a-medida-caro', pilar: 'mito',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Mito: el software a medida es *carísimo*', icono: 'idea' },
+      { tipo: 'texto', titulo: 'Depende de dónde se monte', texto: 'Un sistema sobre Google Sheets y Apps Script cuesta *entre 300 € y 8.000 €*, con 0 € al mes. Uno en la nube va con pago único más una cuota mensual.' },
+      { tipo: 'comparar', titulo: 'Lo que de verdad cuesta', a: 'Programa genérico', b: 'A medida', filas: [['Pagas por usuario cada mes', 'Pagas lo que se construye'], ['Te adaptas tú', 'Se adapta a ti']] },
+      { tipo: 'cierre', titulo: 'Te decimos qué opción encaja con tu caso' }
+    ],
+    ig: ['«A medida» no siempre significa caro. Depende de qué necesitas y de dónde se monta.', '¿Qué precio pensabas que tenía? Te leemos en comentarios.'],
+    li: ['Uno de los motivos por los que muchas pymes no se plantean un sistema propio es que dan por hecho que es carísimo.', 'No siempre es así. Un sistema sobre Google Sheets y Apps Script va de 300 € a 8.000 €, sin cuota mensual. Cuando hace falta más (muchos usuarios, app móvil, pagos), lo montamos en la nube con pago único más una cuota.', 'Lo importante es comparar con lo que ya pagas cada mes por licencias que solo usas a medias.'],
+    hashtags: ['#softwareamedida', '#pymes', '#googlesheets', '#digitalizacion'] },
+
+  // 5
+  { archivo: 'citas-por-whatsapp', pilar: 'problema',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Das las citas por *WhatsApp*', sub: 'Y a final de semana nadie sabe quién vino.', icono: 'turnos' },
+      { tipo: 'lista', mal: true, titulo: 'Lo que se pierde', items: ['Mensajes sin contestar de noche', 'Citas duplicadas', 'Ausencias sin aviso'] },
+      { tipo: 'texto', titulo: 'La alternativa', texto: 'Un enlace donde el cliente elige el hueco libre, recibe un *recordatorio* y puede cambiar la cita él solo. Tú solo miras la agenda.' },
+      { tipo: 'cierre', titulo: 'Sistemas de citas con tu agenda y tus servicios' }
+    ],
+    ig: ['WhatsApp está bien para hablar con clientes, pero como agenda se queda corto.', '¿Cuántos mensajes de citas contestas al día? Cuéntanoslo.'],
+    li: ['Clínicas, centros de estética, talleres y entrenadores gestionan buena parte de sus citas por WhatsApp. Funciona mientras hay pocas; con volumen aparecen las duplicadas, los mensajes sin contestar y las ausencias sin aviso.', 'Un sistema de reservas con recordatorios automáticos y cambios en autoservicio libera ese tiempo y deja la agenda siempre al día.'],
+    hashtags: ['#citaprevia', '#reservasonline', '#clinicas', '#pymes'] },
+
+  // 6
+  { archivo: 'antes-de-pedir-presupuesto', pilar: 'guia',
+    diapositivas: [
+      { tipo: 'portada', titulo: '4 cosas antes de pedir *un presupuesto* de software', icono: 'idea' },
+      { tipo: 'lista', numerada: true, titulo: 'Prepara esto', items: ['Qué tarea te quita más horas', 'Quién lo va a usar', 'Qué usas hoy (Excel, papel…)', 'Qué informe quieres ver'] },
+      { tipo: 'texto', titulo: 'Por qué ayuda', texto: 'Con esas cuatro respuestas el presupuesto se ajusta a *tu problema*, no a una lista de funciones que quizá nunca uses.' },
+      { tipo: 'cierre', titulo: 'Te ayudamos a ordenarlo en una llamada' }
+    ],
+    ig: ['Pedir presupuesto sin tener claro esto es como ir al médico y decir «me duele algo».', 'Guárdalo para la próxima vez que pidas uno.'],
+    li: ['Antes de pedir presupuesto para un software, vale la pena responder cuatro preguntas: qué tarea te quita más horas, quién lo va a usar, qué herramientas usas hoy y qué informe necesitas ver.', 'Con eso cualquier proveedor serio puede proponerte algo ajustado a tu problema, y tú puedes comparar propuestas con el mismo criterio.'],
+    hashtags: ['#softwareamedida', '#pymes', '#transformaciondigital', '#gestion'] },
+
+  // 7
+  { archivo: 'entradas-qr-sin-comisiones', pilar: 'solucion',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Entradas con QR *sin comisiones* de terceros', icono: 'qr' },
+      { tipo: 'lista', titulo: 'Cómo funciona', items: ['Venta en tu propia web', 'QR único en cada entrada', 'Escaneo con cualquier móvil', 'Funciona sin cobertura'] },
+      { tipo: 'texto', titulo: 'Y al terminar', texto: 'Ves cuántos entraron, a qué hora y quién no vino. *Los datos son tuyos*, no de la plataforma.' },
+      { tipo: 'cierre', titulo: 'Tu sistema de entradas, con tu marca' }
+    ],
+    ig: ['Si organizas eventos, cada entrada vendida en una plataforma externa deja una comisión y los datos del cliente fuera de tu alcance.', 'Envíaselo a quien organice eventos.'],
+    li: ['Organizadores de eventos, salas y clubes pagan comisiones por cada entrada vendida en plataformas de terceros, y además no se quedan con los datos de sus asistentes.', 'Un sistema propio permite vender en tu web, enviar entradas con QR único, validarlas con cualquier móvil (incluso sin cobertura) y tener el informe de asistencia al terminar.'],
+    hashtags: ['#eventos', '#entradas', '#codigoqr', '#organizaciondeeventos'] },
+
+  // 8
+  { archivo: 'google-sheets-o-nube', pilar: 'guia',
+    diapositivas: [
+      { tipo: 'portada', titulo: '¿Google Sheets o *la nube*?', sub: 'Cuándo conviene cada una.', icono: 'plataforma' },
+      { tipo: 'comparar', titulo: 'Depende de esto', a: 'Google Sheets', b: 'Nube', filas: [['Equipo pequeño', 'Muchos usuarios a la vez'], ['0 € al mes', 'Cuota mensual'], ['Uso interno', 'Clientes que entran a la app']] },
+      { tipo: 'texto', titulo: 'La buena noticia', texto: 'Se puede *empezar en Google* y pasar a la nube cuando el negocio lo pida, sin perder los datos.' },
+      { tipo: 'cierre', titulo: 'Hacemos las dos cosas, y te decimos cuál' }
+    ],
+    ig: ['No todos los sistemas necesitan un servidor. Muchos negocios funcionan perfectamente sobre Google.', 'Guárdalo para decidir con criterio.'],
+    li: ['Una duda frecuente: ¿monto el sistema sobre Google Sheets o necesito algo en la nube?', 'Para equipos pequeños y uso interno, Google Sheets con Apps Script suele bastar y no tiene cuota mensual. Cuando hay muchos usuarios a la vez, clientes que entran a la aplicación o pagos online, la nube es la opción.', 'Y no es una decisión para siempre: se puede empezar en Google y migrar después.'],
+    hashtags: ['#googlesheets', '#appsscript', '#cloud', '#pymes'] },
+
+  // 9
+  { archivo: 'stock-que-no-cuadra', pilar: 'problema',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'El stock del sistema *no cuadra* con el almacén', icono: 'inventario' },
+      { tipo: 'lista', mal: true, titulo: 'Casi siempre es por', items: ['Salidas que no se apuntan', 'Recuentos en papel', 'Traspasos entre sedes'] },
+      { tipo: 'texto', titulo: 'Cómo se arregla', texto: 'Que cada movimiento se registre *en el momento*, escaneando con el móvil. Si apuntarlo cuesta un segundo, se apunta.' },
+      { tipo: 'cierre', titulo: 'Inventario con escáner desde el móvil' }
+    ],
+    ig: ['Si apuntar una salida cuesta más que hacerla, nadie la apunta. Ahí empieza el descuadre.', '¿Cada cuánto hacéis recuento? Cuéntanos.'],
+    li: ['El descuadre entre el stock del sistema y el real casi nunca es un problema de software: es un problema de cuándo y cómo se registra cada movimiento.', 'Cuando registrar una salida, una entrada o un traspaso cuesta un segundo (escanear con el móvil), se registra. Cuando hay que ir al ordenador, se deja para luego.'],
+    hashtags: ['#inventario', '#almacen', '#logistica', '#stock'] },
+
+  // 10
+  { archivo: 'plantilla-crm-gratis', pilar: 'gratis',
+    diapositivas: [
+      { tipo: 'portada', etiqueta: 'Descarga gratis', titulo: 'Una *plantilla de CRM* para empezar hoy', sub: 'Clientes, oportunidades y seguimientos en una hoja.', icono: 'crm' },
+      { tipo: 'lista', titulo: 'Qué trae', items: ['Lista de clientes', 'Embudo por etapas', 'Fechas de seguimiento'] },
+      { tipo: 'cierre', titulo: 'Descárgala en konte.es', texto: 'Busca «plantilla CRM gratis». Y cuando se te quede corta, hablamos.' }
+    ],
+    ig: ['Si todavía llevas los clientes en la cabeza o en libretas, esta plantilla es un buen primer paso.', 'Está gratis en konte.es. Guárdalo para descargarla luego.'],
+    li: ['Hemos dejado gratis en nuestra web una plantilla de CRM en hoja de cálculo: lista de clientes, embudo por etapas y fechas de seguimiento.', 'Es un buen punto de partida para equipos que todavía no tienen nada. Cuando el volumen crece, el siguiente paso es un CRM que avise solo y reciba los contactos de la web.'],
+    hashtags: ['#crm', '#plantillagratis', '#ventas', '#pymes'] },
+
+  // 11
+  { archivo: 'fichaje-obligatorio', pilar: 'solucion',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Fichar *sin papel* y sin máquinas caras', icono: 'fichaje' },
+      { tipo: 'lista', titulo: 'Tres formas de fichar', items: ['Desde el móvil', 'Con un QR en el centro', 'En una tableta en la entrada'] },
+      { tipo: 'texto', titulo: 'Y además', texto: 'Vacaciones y ausencias se piden desde la app y el informe mensual sale *solo*, listo para revisar.' },
+      { tipo: 'cierre', titulo: 'Control horario adaptado a tus turnos' }
+    ],
+    ig: ['El registro de jornada no tiene por qué ser una hoja que se rellena el viernes de memoria.', 'Envíaselo a quien lleve personal en tu empresa.'],
+    li: ['El registro de jornada es una obligación para las empresas, y muchas lo siguen llevando en papel o en hojas que se completan a final de semana.', 'Un sistema de fichaje desde el móvil, con QR o en tableta, con vacaciones y ausencias integradas, resuelve la obligación y además da información útil sobre horas y turnos.'],
+    hashtags: ['#controlhorario', '#fichaje', '#recursoshumanos', '#pymes'] },
+
+  // 12
+  { archivo: 'automatizar-tareas-repetidas', pilar: 'guia',
+    diapositivas: [
+      { tipo: 'portada', titulo: '3 tareas que puedes *automatizar* esta semana', icono: 'automatizacion' },
+      { tipo: 'lista', numerada: true, titulo: 'Empieza por aquí', items: ['Formulario web que llega a una hoja', 'Aviso por email al vencer algo', 'Informe semanal que se envía solo'] },
+      { tipo: 'texto', titulo: 'La regla', texto: 'Si haces lo mismo *más de una vez por semana* y siempre igual, probablemente se puede automatizar.' },
+      { tipo: 'cierre', titulo: 'Automatizamos Google Sheets con Apps Script' }
+    ],
+    ig: ['Automatizar no siempre es un gran proyecto. A veces son tres tareas pequeñas que te roban horas cada semana.', '¿Cuál repites tú? Déjala en comentarios.'],
+    li: ['Antes de pensar en grandes sistemas, conviene mirar las tareas pequeñas que se repiten cada semana: copiar formularios a una hoja, avisar cuando vence un contrato, preparar el mismo informe.', 'Con Google Sheets y Apps Script muchas de ellas se automatizan en días, sin cuota mensual.'],
+    hashtags: ['#automatizacion', '#googlesheets', '#appsscript', '#productividad'] },
+
+  // 13
+  { archivo: 'incidencias-por-email', pilar: 'problema',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Las incidencias llegan por email *y se pierden*', icono: 'soporte' },
+      { tipo: 'comparar', titulo: 'La diferencia', a: 'Bandeja de email', b: 'Sistema de tickets', filas: [['¿Quién se encarga?', 'Asignado a un técnico'], ['¿Cuánto lleva abierta?', 'Aviso antes del plazo'], ['El cliente llama a preguntar', 'El cliente ve el estado']] },
+      { tipo: 'cierre', titulo: 'Tickets de soporte con tus plazos y tus técnicos' }
+    ],
+    ig: ['Cuando el soporte vive en una bandeja de entrada compartida, lo urgente y lo olvidado se mezclan.', 'Envíaselo a quien lleve el servicio técnico.'],
+    li: ['Empresas de mantenimiento, instaladores y servicios técnicos suelen recibir las incidencias por email o teléfono. El resultado: nadie sabe quién se encarga de cada una ni cuánto tiempo lleva abierta.', 'Un sistema de tickets asigna cada incidencia, avisa antes de que venza el plazo y permite al cliente consultar el estado sin llamar.'],
+    hashtags: ['#serviciotecnico', '#soporte', '#mantenimiento', '#atencionalcliente'] },
+
+  // 14
+  { archivo: 'mito-programa-generico', pilar: 'mito',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Mito: «Ya hay un programa *para eso*»', icono: 'idea' },
+      { tipo: 'texto', titulo: 'A veces es verdad', texto: 'Si tu proceso es estándar, un programa del mercado puede bastar. Pero si cada semana haces *apaños en Excel* para cubrir lo que no hace, no encaja.' },
+      { tipo: 'lista', titulo: 'Señales de que no encaja', items: ['Exportas para rehacer informes', 'Pagas usuarios que no lo usan', 'Llevas lo importante aparte'] },
+      { tipo: 'cierre', titulo: 'Te decimos con sinceridad si te hace falta' }
+    ],
+    ig: ['No siempre hace falta algo a medida. Pero si cada semana haces apaños fuera del programa, algo falla.', '¿Te pasa? Cuéntanos con qué programa.'],
+    li: ['«Ya hay un programa para eso» es cierto muchas veces. Si tu proceso es estándar, un software del mercado puede ser la mejor opción.', 'La señal de alarma es otra: exportar datos para rehacer informes en Excel, pagar usuarios que no lo usan o llevar lo importante por fuera. En esos casos, el programa trabaja para su fabricante, no para ti.'],
+    hashtags: ['#softwareamedida', '#pymes', '#gestion', '#digitalizacion'] },
+
+  // 15
+  { archivo: 'panel-de-direccion', pilar: 'solucion',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Tus números del mes *en el móvil*', sub: 'Sin esperar a que alguien prepare el informe.', icono: 'erp' },
+      { tipo: 'lista', titulo: 'Lo que suele pedir un gerente', items: ['Ventas y previsión', 'Cobros pendientes', 'Margen por producto', 'Producción del día'] },
+      { tipo: 'texto', titulo: 'De dónde salen', texto: 'De los datos que tu equipo *ya introduce*. El panel solo los junta y los pone al día solos.' },
+      { tipo: 'cierre', titulo: 'Cuadros de mando con tus indicadores' }
+    ],
+    ig: ['Si para saber cómo va el mes tienes que pedir un informe, llegas tarde.', '¿Qué número miras primero cada mañana?'],
+    li: ['Muchos gerentes de pyme se enteran de cómo va el mes cuando alguien les prepara un informe, a veces semanas después.', 'Un cuadro de mando que se alimenta de los datos que el equipo ya introduce (ventas, cobros, producción) permite verlo en tiempo real desde el móvil, sin trabajo extra.'],
+    hashtags: ['#dashboard', '#gestionempresarial', '#datos', '#pymes'] },
+
+  // 16
+  { archivo: 'gimnasio-sin-papel', pilar: 'sector',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Gimnasios y entrenadores: *menos papeles*', icono: 'gimnasios' },
+      { tipo: 'lista', titulo: 'Lo que se puede llevar en una app', items: ['Reservas de clases', 'Cuotas y bonos', 'Rutinas de cada alumno', 'Asistencia'] },
+      { tipo: 'texto', titulo: 'Para el alumno', texto: 'Reserva desde el móvil, ve su rutina y recibe un aviso si se libera plaza. *Menos mensajes* para ti.' },
+      { tipo: 'cierre', titulo: 'Apps para gimnasios y entrenadores personales' }
+    ],
+    ig: ['Entrenar es lo tuyo. Perseguir cuotas y contestar mensajes de reservas, no tanto.', 'Envíaselo a tu entrenador.'],
+    li: ['Gimnasios pequeños y entrenadores personales dedican mucho tiempo a reservas, cobros de cuotas y envío de rutinas por mensajes.', 'Una app propia reúne todo eso: el alumno reserva, consulta su rutina y paga; el entrenador ve asistencia y cuotas en un solo sitio.'],
+    hashtags: ['#gimnasio', '#entrenadorpersonal', '#fitness', '#reservasonline'] },
+
+  // 17
+  { archivo: 'presupuestos-que-no-se-siguen', pilar: 'problema',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Mandas el presupuesto *y no vuelves a llamar*' },
+      { tipo: 'texto', titulo: 'Pasa en casi todas las empresas', texto: 'El presupuesto sale, el cliente no contesta y nadie se acuerda de insistir. No es falta de ganas: es que *nada te avisa*.' },
+      { tipo: 'lista', titulo: 'Lo que ayuda', items: ['Fecha de seguimiento al enviarlo', 'Aviso el día que toca', 'Estado visible para todos'] },
+      { tipo: 'cierre', titulo: 'CRM que te recuerda cada seguimiento' }
+    ],
+    ig: ['Muchos presupuestos no se pierden por precio: se pierden porque nadie volvió a llamar.', '¿Cuántos tienes ahora sin respuesta?'],
+    li: ['En muchas empresas, los presupuestos enviados quedan en una carpeta y el seguimiento depende de la memoria de cada comercial.', 'Basta con fijar una fecha de seguimiento al enviarlo y que el sistema avise ese día para que ningún presupuesto se quede olvidado.'],
+    hashtags: ['#ventas', '#crm', '#presupuestos', '#seguimientocomercial'] },
+
+  // 18
+  { archivo: 'produccion-trazabilidad', pilar: 'sector',
+    diapositivas: [
+      { tipo: 'portada', titulo: '¿Sabes *qué lote* lleva cada pedido?', icono: 'produccion' },
+      { tipo: 'texto', titulo: 'Por qué importa', texto: 'Si un cliente reclama, necesitas saber en minutos qué materia prima se usó, quién lo fabricó y *a quién más* se envió ese lote.' },
+      { tipo: 'lista', titulo: 'Qué registrar', items: ['Lote de cada materia prima', 'Orden de fabricación', 'Quién y cuándo', 'Pedido de destino'] },
+      { tipo: 'cierre', titulo: 'Producción y trazabilidad, desde la planta' }
+    ],
+    ig: ['La trazabilidad no se nota hasta el día que hace falta. Y ese día hace falta rápido.', 'Guárdalo si trabajas en producción.'],
+    li: ['En alimentación, química o cualquier fabricación por lotes, una reclamación obliga a responder rápido: qué materia prima se usó, quién lo fabricó y a qué clientes llegó ese lote.', 'Si esa información está repartida en papeles y hojas sueltas, la respuesta tarda días. Registrándola en la planta, en el momento, tarda minutos.'],
+    hashtags: ['#trazabilidad', '#produccion', '#industria', '#calidad'] },
+
+  // 19
+  { archivo: 'formulario-web-que-no-llega', pilar: 'problema',
+    diapositivas: [
+      { tipo: 'portada', titulo: '¿Sabes adónde llega *el formulario* de tu web?' },
+      { tipo: 'texto', titulo: 'Más común de lo que parece', texto: 'Formularios que van a un email que nadie mira, a una cuenta antigua o a la carpeta de spam. El cliente escribió *y nadie contestó*.' },
+      { tipo: 'lista', numerada: true, titulo: 'Compruébalo hoy', items: ['Rellena tu formulario', 'Mira dónde llega y cuánto tarda', 'Decide quién contesta'] },
+      { tipo: 'cierre', titulo: 'Contactos de la web directos a tu CRM' }
+    ],
+    ig: ['Haz la prueba hoy: rellena el formulario de tu web como si fueras un cliente.', 'Cuéntanos si llegó.'],
+    li: ['Una prueba sencilla que recomendamos a cualquier empresa: rellenar el formulario de contacto de su propia web y comprobar dónde llega y cuánto tarda alguien en verlo.', 'Es sorprendente cuántos contactos acaban en un buzón que nadie revisa. Conectar el formulario a una hoja o a un CRM con aviso evita perderlos.'],
+    hashtags: ['#marketingdigital', '#leads', '#paginaweb', '#pymes'] },
+
+  // 20
+  { archivo: 'como-trabajamos', pilar: 'solucion',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Cómo hacemos *un sistema* a medida', icono: 'plataforma' },
+      { tipo: 'lista', numerada: true, titulo: 'Paso a paso', items: ['Llamada para entender el problema', 'Propuesta y precio cerrado', 'Primera versión para probar', 'Ajustes y puesta en marcha'] },
+      { tipo: 'texto', titulo: 'Por fases', texto: 'Empezamos por *lo que más duele* y añadimos el resto después, sin tirar nada de lo hecho.' },
+      { tipo: 'cierre', titulo: 'Cuéntanos tu caso, sin compromiso' }
+    ],
+    ig: ['Sin jerga técnica: así es el proceso para tener un sistema hecho para tu empresa.', '¿Qué parte te genera más dudas?'],
+    li: ['Nos preguntan a menudo cómo es el proceso de desarrollar un sistema a medida.', 'Empieza con una llamada para entender el problema, sigue con una propuesta cerrada, una primera versión para probar con datos reales y los ajustes antes de ponerlo en marcha. Siempre por fases: primero lo que más duele.'],
+    hashtags: ['#softwareamedida', '#desarrolloweb', '#pymes', '#barcelona'] },
+
+  // 21
+  { archivo: 'ia-o-automatizacion', pilar: 'mito',
+    diapositivas: [
+      { tipo: 'portada', titulo: '¿Necesitas IA o solo *automatizar*?', icono: 'automatizacion' },
+      { tipo: 'comparar', titulo: 'No es lo mismo', a: 'Automatizar', b: 'IA', filas: [['Reglas fijas', 'Interpreta texto o imágenes'], ['Siempre igual', 'Puede equivocarse'], ['Barato de mantener', 'Coste por uso']] },
+      { tipo: 'texto', titulo: 'Nuestro consejo', texto: 'Primero *automatiza* lo repetitivo. Usa IA solo donde hay que leer, resumir o clasificar algo que cambia.' },
+      { tipo: 'cierre', titulo: 'Te ayudamos a elegir lo que de verdad necesitas' }
+    ],
+    ig: ['La IA está en todas partes, pero muchos problemas de una pyme se resuelven con una automatización simple.', 'Guárdalo antes de tu próxima reunión sobre IA.'],
+    li: ['Con todo el ruido alrededor de la inteligencia artificial, muchas pymes sienten que tienen que «meter IA» en algún sitio.', 'Nuestra experiencia: la mayoría de las tareas que hacen perder tiempo son repetitivas y se resuelven con reglas fijas. La IA aporta cuando hay que interpretar texto, documentos o imágenes que cambian cada vez.'],
+    hashtags: ['#inteligenciaartificial', '#automatizacion', '#pymes', '#productividad'] },
+
+  // 22
+  { archivo: 'clinicas-y-talleres', pilar: 'sector',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Clínicas y talleres: *el historial* de cada cliente', icono: 'crm' },
+      { tipo: 'texto', titulo: 'Lo que pide el cliente', texto: 'Que sepas qué le hiciste la última vez sin preguntarle. En una clínica es el tratamiento; en un taller, *la última revisión*.' },
+      { tipo: 'lista', titulo: 'Y lo que ganas tú', items: ['Avisos de próxima revisión', 'Presupuestos con historial', 'Menos llamadas perdidas'] },
+      { tipo: 'cierre', titulo: 'CRM para clínicas y talleres' }
+    ],
+    ig: ['El cliente que vuelve espera que te acuerdes de él. Un buen historial lo hace por ti.', 'Envíaselo a quien tenga una clínica o un taller.'],
+    li: ['En clínicas y talleres la relación con el cliente es recurrente: revisiones, tratamientos, mantenimientos.', 'Tener el historial a mano en cada visita y avisar automáticamente de la próxima revisión mejora la atención y llena la agenda sin depender de la memoria de nadie.'],
+    hashtags: ['#clinicas', '#talleres', '#crm', '#fidelizacion'] },
+
+  // 23
+  { archivo: 'datos-en-cinco-sitios', pilar: 'problema',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'El mismo dato *escrito en cinco sitios*', icono: 'erp' },
+      { tipo: 'lista', mal: true, titulo: 'Un pedido típico', items: ['Email del cliente', 'Excel de pedidos', 'Albarán en papel', 'Programa de facturas'] },
+      { tipo: 'texto', titulo: 'El coste oculto', texto: 'Cada copia es tiempo y una ocasión para *equivocarse*. Un sistema único escribe el dato una vez y lo usa en todas partes.' },
+      { tipo: 'cierre', titulo: 'ERP a medida, por módulos' }
+    ],
+    ig: ['Cuenta cuántas veces se escribe el mismo pedido en tu empresa. Seguro que más de una.', '¿Cuántas te salen?'],
+    li: ['Un ejercicio útil: seguir un pedido desde que llega hasta que se factura y contar cuántas veces se escriben los mismos datos.', 'En muchas pymes la respuesta es cuatro o cinco. Cada copia es tiempo y un riesgo de error. Un ERP a medida, por módulos, permite escribir el dato una vez y usarlo en todo el proceso.'],
+    hashtags: ['#erp', '#gestionempresarial', '#pymes', '#eficiencia'] },
+
+  // 24
+  { archivo: 'latinoamerica-remoto', pilar: 'solucion',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Desde Barcelona *para toda Latinoamérica*', sub: 'Proyectos en remoto, en tu idioma y en tu horario.', icono: 'plataforma' },
+      { tipo: 'lista', titulo: 'Cómo trabajamos a distancia', items: ['Videollamadas en tu horario', 'Pruebas con tus datos reales', 'Soporte por WhatsApp'] },
+      { tipo: 'cierre', titulo: 'Escríbenos desde cualquier país' }
+    ],
+    ig: ['Trabajamos con empresas de España y de Latinoamérica. La distancia no cambia el proceso.', '¿Desde qué país nos lees?'],
+    li: ['Konte está en Barcelona, pero buena parte de nuestros proyectos son en remoto con empresas de Latinoamérica.', 'Videollamadas en el horario del cliente, pruebas con sus datos reales y soporte por WhatsApp hacen que la distancia no sea un problema.'],
+    hashtags: ['#latinoamerica', '#softwareamedida', '#trabajoremoto', '#pymes'] },
+
+  // 25
+  { archivo: 'recordatorios-ausencias', pilar: 'guia',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Menos ausencias con *un buen recordatorio*', icono: 'turnos' },
+      { tipo: 'lista', numerada: true, titulo: 'Cómo debería ser', items: ['Llega el día antes', 'Dice hora, sitio y servicio', 'Permite cambiar con un clic'] },
+      { tipo: 'texto', titulo: 'El detalle que más ayuda', texto: 'Que cambiar la cita sea *más fácil* que no presentarse. Así el hueco se libera y lo aprovecha otro.' },
+      { tipo: 'cierre', titulo: 'Recordatorios automáticos en tu sistema de citas' }
+    ],
+    ig: ['Una ausencia sin aviso es un hueco que ya no vas a llenar.', 'Guárdalo si trabajas con citas.'],
+    li: ['Las ausencias sin aviso son uno de los costes más invisibles de cualquier negocio con citas.', 'Un recordatorio el día antes, con la información clara y un enlace para cambiar la cita, convierte muchas ausencias en huecos que otro cliente puede aprovechar.'],
+    hashtags: ['#citaprevia', '#recordatorios', '#clinicas', '#peluquerias'] },
+
+  // 26
+  { archivo: 'apps-script-que-es', pilar: 'guia',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Qué es *Apps Script* y por qué te interesa', icono: 'automatizacion' },
+      { tipo: 'texto', titulo: 'En una frase', texto: 'Es el lenguaje que trae Google para *programar* Sheets, Gmail, Drive y Calendar. Viene incluido en tu cuenta.' },
+      { tipo: 'lista', titulo: 'Qué se puede hacer', items: ['Enviar emails desde una hoja', 'Crear PDF con tus datos', 'Formularios y paneles propios'] },
+      { tipo: 'cierre', titulo: 'Sistemas sobre Google, sin cuota mensual' }
+    ],
+    ig: ['Si tu empresa ya usa Google, tienes una herramienta de automatización incluida y probablemente sin usar.', 'Guárdalo para recordarlo.'],
+    li: ['Apps Script es el lenguaje de programación que Google incluye en cualquier cuenta de Workspace o Gmail. Permite conectar Sheets, Gmail, Drive y Calendar y automatizar lo que hoy se hace a mano.', 'Para muchas pymes es la forma más económica de tener un sistema propio: sin servidores y sin cuota mensual.'],
+    hashtags: ['#appsscript', '#googlesheets', '#googleworkspace', '#automatizacion'] },
+
+  // 27
+  { archivo: 'una-pregunta-para-empezar', pilar: 'problema',
+    diapositivas: [
+      { tipo: 'portada', titulo: '¿Qué tarea *repites cada semana* y odias?', sub: 'Por ahí empieza casi todo sistema que funciona.' }
+    ],
+    ig: ['Pregunta sencilla: ¿qué tarea repites cada semana y te gustaría no volver a hacer?', 'Respóndenos en comentarios. Las más repetidas, las explicamos en próximos posts.'],
+    li: ['Una pregunta para empezar la semana: ¿qué tarea repites cada semana y te gustaría no volver a hacer?', 'Casi todos los sistemas que mejor funcionan empezaron por una respuesta a esta pregunta. Te leemos en comentarios.'],
+    hashtags: ['#productividad', '#pymes', '#automatizacion'] },
+
+  // 28
+  { archivo: 'soporte-tecnico-movil', pilar: 'sector',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'El parte de trabajo, *desde el móvil*', icono: 'soporte' },
+      { tipo: 'lista', titulo: 'Lo que el técnico apunta allí', items: ['Fotos del antes y el después', 'Materiales usados', 'Horas', 'Firma del cliente'] },
+      { tipo: 'texto', titulo: 'Y en la oficina', texto: 'El parte llega al momento, listo para *facturar*. Sin descifrar letras ni esperar al viernes.' },
+      { tipo: 'cierre', titulo: 'Partes y tickets para equipos técnicos' }
+    ],
+    ig: ['Si los partes llegan en papel el viernes, la factura sale la semana siguiente.', 'Envíaselo a quien gestione técnicos.'],
+    li: ['Instaladores, empresas de mantenimiento y servicios técnicos suelen facturar tarde por un motivo simple: el parte de trabajo llega en papel días después.', 'Con el parte en el móvil (fotos, materiales, horas y firma) la oficina lo recibe al momento y puede facturar ese mismo día.'],
+    hashtags: ['#serviciotecnico', '#mantenimiento', '#instaladores', '#partesdetrabajo'] },
+];
