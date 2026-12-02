@@ -22,6 +22,13 @@
   #k { position: absolute; right: -300px; bottom: -520px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1350px; line-height: 1; color: var(--k); pointer-events: none; }
   body.k-arriba #k { bottom: auto; top: -560px; }
   body.con-foto { --k: rgba(0,85,255,.05); }
+  /* Portadas variadas para que la cuadrícula no se vea igual: clara, oscura, foto a la vista y azul */
+  body.portada.oscuro { --velo: rgba(10,15,30,.74); --k: rgba(255,255,255,.05); }
+  body.azul { --tinta: #fff; --suave: #DCE6FF; --fondo: #0047D6; --k: rgba(255,255,255,.09); --velo: rgba(0,62,200,.80); }
+  body.azul em { background: #fff; color: #0047D6; }
+  body.vista { --tinta: #fff; --suave: #E3E8F2; --fondo: #0A0F1E; --k: rgba(255,255,255,0); }
+  body.vista #foto img { filter: grayscale(1) contrast(1.1) brightness(.92); }
+  body.vista #foto::after { background: linear-gradient(to top, rgba(8,12,25,.94) 0%, rgba(8,12,25,.78) 34%, rgba(8,12,25,.15) 66%, rgba(8,12,25,.05) 100%); }
 
   #cuerpo { position: absolute; left: 88px; right: 88px; top: 160px; bottom: 190px; display: flex; flex-direction: column; justify-content: center; z-index: 2; }
   #num { position: absolute; right: 88px; top: 84px; font-family: "Space Grotesk", sans-serif; font-size: 30px; font-weight: 700; color: var(--suave); z-index: 3; }
@@ -143,8 +150,11 @@ s.onload = () => {
       <div class="g">${v(d.texto || 'Cuéntanos qué te pasa y te decimos cómo lo resolveríamos.')}</div><div class="url">konte.es</div>
       <div class="lugar">Barcelona · España y Latinoamérica</div></div>`
   };
-  // Portada clara; las del medio, oscuras; el cierre, azul. Se puede forzar con tema: 'claro' | 'oscuro'
-  const tema = d.tipo === 'cierre' ? 'cierre' : d.tema || (d.tipo === 'portada' ? 'claro' : 'oscuro');
+  // Las portadas rotan entre cuatro estilos según el número de la publicación (dos seguidas nunca iguales);
+  // las del medio, oscuras; el cierre, azul. Se puede forzar con tema: 'claro' | 'oscuro' | 'azul' | 'vista' (foto a la vista)
+  const ROTA = ['claro', 'vista', 'azul', 'oscuro'];
+  let tema = d.tipo === 'cierre' ? 'cierre' : d.tema || (d.tipo === 'portada' ? ROTA[(Number(q.get('n') || 1) - 1) % 4] : 'oscuro');
+  if (tema === 'vista' && !d.foto) tema = 'oscuro';
   document.body.className = [d.tipo, tema === 'claro' ? '' : tema, k % 2 ? '' : 'k-arriba'].join(' ');
   if (d.foto) {
     const f = document.createElement('div'); f.id = 'foto';
