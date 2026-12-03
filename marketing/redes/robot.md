@@ -19,13 +19,15 @@ Ejecuta `node marketing/redes/enviar.mjs estado`.
    - Prohibido: signos de exclamación, emojis, «lleva tu negocio al siguiente nivel», «revoluciona», «descubre cómo», «optimiza tus…», «vende más».
    - Español neutro con tú. `ig`: 2 párrafos cortos que inviten a guardar, comentar o enviar. `li`: 2 o 3 párrafos, más profesionales. `hashtags`: 3 a 5 concretos.
 5. Ejecuta `node marketing/redes/generar.mjs --desde <siguienteNumero>`. Si dice que algo no cumple o no cabe, corrige `posts.js` y repite hasta que salga bien.
+6. Ejecuta `node marketing/redes/historias.mjs generar --desde <siguienteNumero>` (las historias de Instagram, 9:16, hechas con esas diapositivas).
 
 ## 3. Subir las imágenes y enviarlas al calendario
 
-1. `git add marketing/redes public/marketing/redes`, luego `git commit -m "redes: nuevas publicaciones de Konte"` y `git push origin main`.
+1. `git add marketing/redes public/marketing/redes` (incluye `public/marketing/redes/historias`), luego `git commit -m "redes: nuevas publicaciones de Konte"` y `git push origin main`.
 2. `node marketing/redes/enviar.mjs esperar` (espera a que GitHub publique la web; si da ERROR, para y cuéntalo).
 3. `node marketing/redes/enviar.mjs enviar`. Si da ERROR, cuéntalo en el resumen.
-4. `git add marketing/redes/enviados.json`, `git commit -m "redes: registro de envíos"` y `git push origin main`.
+4. `node marketing/redes/historias.mjs enviar` (2 historias al día hasta dos días después de la última publicación). Si da ERROR, cuéntalo.
+5. `git add marketing/redes/enviados.json marketing/redes/historias.json`, `git commit -m "redes: registro de envíos"` y `git push origin main`.
 
 ## 4. Resumen
 

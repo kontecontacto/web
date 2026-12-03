@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Konte · historia de Instagram</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Space+Grotesk:wght@500..700&display=block">
+<style>
+  /* Una historia 1080×1920 (9:16) hecha con una diapositiva ya dibujada.
+     historia.html?img=../../public/marketing/redes/001-x-1.jpg&et=Nuevo%20en%20el%20perfil&tema=azul
+     Deja libres los 250 px de arriba y de abajo, donde Instagram pone su barra y la caja de respuesta. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "DM Sans", sans-serif; background: #0A0F1E; color: #fff; position: relative; -webkit-font-smoothing: antialiased; }
+  body.azul { background: #0047D6; }
+  #k { position: absolute; right: -330px; top: -380px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1500px; line-height: 1; color: rgba(255,255,255,.05); }
+  body.azul #k { color: rgba(255,255,255,.09); }
+  #cab { position: absolute; left: 60px; right: 60px; top: 250px; display: flex; align-items: center; justify-content: space-between; }
+  #marca { display: flex; align-items: center; gap: 16px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 44px; }
+  #marca img { width: 66px; height: 66px; border-radius: 16px; }
+  #et { background: #fff; color: #0F172A; font-weight: 800; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; padding: 12px 22px; border-radius: 12px; }
+  #slide { position: absolute; left: 60px; top: 370px; width: 960px; height: 1200px; border-radius: 40px; box-shadow: 0 40px 90px rgba(0,0,0,.45); object-fit: cover; }
+  #pie { position: absolute; left: 0; right: 0; top: 1610px; text-align: center; }
+  #pie .url { display: inline-block; background: #fff; color: #0F172A; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 56px; padding: 14px 44px 18px; border-radius: 22px; }
+  #pie .mas { margin-top: 14px; font-size: 30px; font-weight: 600; color: rgba(255,255,255,.75); }
+</style>
+</head>
+<body>
+<div id="k">K</div>
+<div id="cab"><div id="marca"><img src="../../public/img/logo-konte.png" alt=""><span>konte</span></div><div id="et"></div></div>
+<img id="slide" alt="">
+<div id="pie"><div class="url">konte.es</div><div class="mas">Más ideas para tu negocio en la web</div></div>
+<script>
+const q = new URLSearchParams(location.search);
+document.body.className = q.get('tema') || '';
+const et = q.get('et'); if (et) document.getElementById('et').textContent = et; else document.getElementById('et').remove();
+const im = document.getElementById('slide'); im.src = q.get('img');
+Promise.all([document.fonts.ready, new Promise(r => im.complete ? r() : (im.onload = r, im.onerror = r))]).then(() => { window.CABE = true; window.LISTO = true; });
+</script>
+</body>
+</html>

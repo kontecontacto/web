@@ -10,12 +10,17 @@ Add-Content $log "`n===== $(Get-Date -Format s) ====="
 $est = (& node marketing/redes/enviar.mjs estado 2>&1 | ForEach-Object { "$_" }) -join "`n"
 Add-Content $log "estado: $($est -replace '\s+', ' ')"
 try { $e = $est | ConvertFrom-Json } catch { $e = $null }
-if ($e -and -not $e.hacenFaltaPublicaciones) { Add-Content $log "(hay contenido para $($e.diasCubiertos) dias; nada que hacer)"; exit 0 }
+if ($e -and -not $e.hacenFaltaPublicaciones) {
+  # Las historias siguen al calendario real: se programan las que falten aunque no haga falta escribir publicaciones
+  $h = (& node marketing/redes/historias.mjs enviar 2>&1 | ForEach-Object { "$_" }) -join ' '
+  Add-Content $log "historias: $h"
+  Add-Content $log "(hay contenido para $($e.diasCubiertos) dias; nada que escribir)"; exit 0
+}
 # El ejecutable de Claude Code cambia de carpeta con cada versión de la extensión: el más nuevo
 $claude = Get-ChildItem "$env:USERPROFILE\.antigravity-ide\extensions", "$env:USERPROFILE\.antigravity\extensions", "$env:USERPROFILE\.vscode\extensions" -Filter claude.exe -Recurse -ErrorAction SilentlyContinue |
   Where-Object { $_.FullName -match 'anthropic\.claude-code' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $claude) { Add-Content $log "ERROR: no encuentro claude.exe"; exit 1 }
-$permitidas = 'Bash(node marketing/redes/enviar.mjs *) Bash(node marketing/redes/generar.mjs *) Bash(git add *) Bash(git commit *) Bash(git push origin main) Read Edit(marketing/redes/posts.js)'
+$permitidas = 'Bash(node marketing/redes/enviar.mjs *) Bash(node marketing/redes/generar.mjs *) Bash(node marketing/redes/historias.mjs *) Bash(git add *) Bash(git commit *) Bash(git push origin main) Read Edit(marketing/redes/posts.js)'
 Get-Content (Join-Path $PSScriptRoot 'robot.md') -Raw |
   & $claude.FullName -p --allowedTools $permitidas --permission-mode dontAsk 2>&1 |
   ForEach-Object { "$_" } | Add-Content $log
