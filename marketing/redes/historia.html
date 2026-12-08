@@ -18,17 +18,15 @@
   #marca { display: flex; align-items: center; gap: 16px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 44px; }
   #marca img { width: 66px; height: 66px; border-radius: 16px; }
   #et { background: #fff; color: #0F172A; font-weight: 800; font-size: 28px; letter-spacing: .08em; text-transform: uppercase; padding: 12px 22px; border-radius: 12px; }
-  #slide { position: absolute; left: 60px; top: 370px; width: 960px; height: 1200px; border-radius: 40px; box-shadow: 0 40px 90px rgba(0,0,0,.45); object-fit: cover; }
-  #pie { position: absolute; left: 0; right: 0; top: 1610px; text-align: center; }
-  #pie .url { display: inline-block; background: #fff; color: #0F172A; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 56px; padding: 14px 44px 18px; border-radius: 22px; }
-  #pie .mas { margin-top: 14px; font-size: 30px; font-weight: 600; color: rgba(255,255,255,.75); }
+  /* Sin pie con «konte.es»: cada diapositiva ya lleva su propio konte.es y se veía repetido.
+     La diapositiva queda centrada entre la cabecera y la zona de respuesta de Instagram. */
+  #slide { position: absolute; left: 60px; top: 410px; width: 960px; height: 1200px; border-radius: 40px; box-shadow: 0 40px 90px rgba(0,0,0,.45); object-fit: cover; }
 </style>
 </head>
 <body>
 <div id="k">K</div>
 <div id="cab"><div id="marca"><img src="../../public/img/logo-konte.png" alt=""><span>konte</span></div><div id="et"></div></div>
 <img id="slide" alt="">
-<div id="pie"><div class="url">konte.es</div><div class="mas">Más ideas para tu negocio en la web</div></div>
 <script>
 const q = new URLSearchParams(location.search);
 document.body.className = q.get('tema') || '';
