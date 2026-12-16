@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 52" fill="none">
+  <defs>
+    <linearGradient id="efGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B4A"/>
+      <stop offset="100%" stop-color="#E84A27"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="48" height="48" rx="12" fill="url(#efGrad)"/>
+  <g transform="translate(15.5, 16) scale(0.165) skewX(-14)" fill="#ffffff">
+    <path d="M0 0h72v22H25v17h37v22H25v17h47v22H0z"/>
+    <path d="M-78 53L0 42v14z"/>
+    <path d="M86 0h74v22h-49v17h39v22h-39v39H86z"/>
+  </g>
+  <text x="62" y="35" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="800" letter-spacing="-0.03em" fill="#111827">Entreno<tspan fill="#F15A38">Firme</tspan></text>
+</svg>

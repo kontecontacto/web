@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 215 48" fill="none">
+  <g transform="translate(2, 6) scale(0.56)">
+    <path d="M12 10C8.686 10 6 12.686 6 16V25.5C9.59 25.5 12.5 28.41 12.5 32C12.5 35.59 9.59 38.5 6 38.5V48C6 51.314 8.686 54 12 54H52C55.314 54 58 51.314 58 48V38.5C54.41 38.5 51.5 35.59 51.5 32C51.5 28.41 54.41 25.5 58 25.5V16C58 12.686 55.314 10 52 10H12Z" fill="#0E1306"/>
+    <path d="M23.5 32.8L29.2 38.5L41.8 25.5" stroke="#C0F732" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="46" y="34" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.03em" fill="#0E1306">conpase<tspan fill="#96C810">.</tspan></text>
+</svg>
