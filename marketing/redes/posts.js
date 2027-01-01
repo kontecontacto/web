@@ -341,4 +341,184 @@ const POSTS = [
     ig: ['Si los partes llegan en papel el viernes, la factura sale la semana siguiente.', 'Envíaselo a quien gestione técnicos.'],
     li: ['Instaladores, empresas de mantenimiento y servicios técnicos suelen facturar tarde por un motivo simple: el parte de trabajo llega en papel días después.', 'Con el parte en el móvil (fotos, materiales, horas y firma) la oficina lo recibe al momento y puede facturar ese mismo día.'],
     hashtags: ['#serviciotecnico', '#mantenimiento', '#instaladores', '#partesdetrabajo'] },
+
+  // 29
+  { archivo: 'restaurantes-reservas-telefono', pilar: 'sector',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Restaurantes: el teléfono suena *en pleno servicio*', foto: 'tienda.jpg' },
+      { tipo: 'lista', titulo: 'Decide esto antes de abrir reservas', items: ['Mesas que dejas para quien pasa', 'Cuánto dura cada turno', 'Hasta qué hora se puede cancelar', 'A partir de cuántos hay que llamar'] },
+      { tipo: 'texto', titulo: 'Con eso, la reserva va sola', texto: 'La web ofrece solo las mesas que quedan, el recordatorio lleva un enlace para cancelar y todo acaba en *una sola lista*, venga por teléfono o por internet.' },
+      { tipo: 'cierre', titulo: 'Reservas con tus turnos y tus mesas' }
+    ],
+    ig: ['Antes de poner reservas online, decide cuatro cosas: mesas libres, duración del turno, límite para cancelar y grupos.', 'Guárdalo y envíaselo a quien coge el teléfono en tu restaurante.'],
+    li: ['En muchos restaurantes, el teléfono suena justo cuando nadie puede atenderlo. Abrir las reservas online ayuda, pero solo si antes se fijan las reglas.', 'Son cuatro decisiones: cuántas mesas se guardan para quien entra sin reserva, cuánto dura cada turno, hasta cuándo se puede cancelar y a partir de cuántas personas hay que llamar.', 'Con esas reglas claras, el sistema ofrece solo los huecos reales y el equipo trabaja con una única lista.'],
+    hashtags: ['#restaurantes', '#hosteleria', '#reservasonline', '#gestionrestaurantes'] },
+
+  // 30
+  { archivo: 'limpiar-lista-de-clientes', pilar: 'guia',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Limpia tu lista de clientes *antes de migrarla*', foto: 'gerente.jpg' },
+      { tipo: 'lista', numerada: true, titulo: 'En este orden', items: ['Haz una copia y no toques el original', 'Un dato por columna', 'Teléfonos con el mismo formato', 'Busca duplicados por email y teléfono'] },
+      { tipo: 'texto', titulo: 'El error habitual', texto: 'Buscar duplicados *por nombre*. «Talleres Ruiz» y «Ruiz Talleres SL» parecen dos clientes. El teléfono, el email o el NIF los delatan.' },
+      { tipo: 'cierre', titulo: 'Pasamos tus datos al sistema nuevo contigo' }
+    ],
+    ig: ['Un sistema nuevo con datos viejos y duplicados empieza mal. Limpiar la lista antes ahorra mucho trabajo después.', 'Guárdalo para el día que cambies de programa.'],
+    li: ['Al cambiar de sistema, lo que más se subestima no es el programa: es el estado de los datos que se van a pasar.', 'Un orden que funciona: copia de seguridad, un dato por columna, teléfonos con el mismo formato y, al final, duplicados. Y mejor buscarlos por email, teléfono o NIF, porque el nombre de una misma empresa suele estar escrito de varias maneras.', '¿Cuándo fue la última vez que alguien revisó vuestra lista de clientes?'],
+    hashtags: ['#basededatos', '#crm', '#excel', '#pymes'] },
+
+  // 31
+  { archivo: 'mito-equipo-no-lo-usara', pilar: 'mito',
+    diapositivas: [
+      { tipo: 'portada', titulo: '*Mito:* «Mi equipo no lo va a usar»', foto: 'socios.jpg' },
+      { tipo: 'comparar', titulo: 'Depende de cómo se implante', a: 'Así no', b: 'Así sí', filas: [['Se anuncia el último día', 'El equipo lo prueba antes'], ['Todo de golpe', 'Una tarea primero'], ['El Excel sigue abierto', 'Fecha para cerrar el Excel']] },
+      { tipo: 'texto', titulo: 'La pregunta que ayuda', texto: 'Pregunta a quien lo va a usar: *¿qué te ahorraría trabajo?* Si el sistema solo sirve para que el jefe vea informes, lo rellenarán sin ganas.' },
+      { tipo: 'cierre', titulo: 'Lo diseñamos con quien lo va a usar' }
+    ],
+    ig: ['Cuando un equipo no usa el programa nuevo, pocas veces es por cabezonería. Suele ser porque les da más trabajo que antes.', '¿Te ha pasado? Cuéntanos qué programa acabó abandonado.'],
+    li: ['«Mi equipo no lo va a usar» es una de las dudas más razonables antes de cambiar de sistema. Pero casi siempre depende de la implantación, no de las personas.', 'Ayuda que lo prueben antes de que esté terminado, empezar por una sola tarea y poner fecha para cerrar el Excel antiguo. Mientras los dos convivan, ganará el de siempre.', 'Y una pregunta a tiempo: ¿qué te ahorraría trabajo a ti?'],
+    hashtags: ['#gestiondelcambio', '#equipos', '#digitalizacion', '#pymes'] },
+
+  // 32
+  { archivo: 'producto-que-caduca', pilar: 'problema',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Lo encontraste en el estante *ya caducado*', foto: 'almacen.jpg' },
+      { tipo: 'lista', mal: true, titulo: 'Por qué pasa', items: ['Lo nuevo se coloca delante', 'La fecha solo está en la caja', 'Nadie revisa hasta el recuento'] },
+      { tipo: 'lista', numerada: true, titulo: 'Cómo corregirlo', items: ['Apunta la caducidad al recibir', 'Lo que caduca antes, delante', 'Revisa cada semana lo más próximo', 'Decide antes qué harás con ello'] },
+      { tipo: 'cierre', titulo: 'Inventario con caducidades y avisos' }
+    ],
+    ig: ['Lo que caduca primero tiene que salir primero. Parece obvio, hasta que llega un palé y se coloca delante del anterior.', 'Guárdalo si trabajas con alimentación, cosmética o farmacia.'],
+    li: ['El producto caducado rara vez es un problema de compras. Suele empezar en la recepción: la fecha se queda en la caja y nadie la registra.', 'Apuntar la caducidad al recibir, colocar delante lo que vence antes y revisar cada semana lo más próximo ya cambia mucho, incluso con una hoja de cálculo. Cuando hay muchas referencias, conviene que el sistema avise con margen para poder actuar.'],
+    hashtags: ['#caducidades', '#almacen', '#alimentacion', '#inventario'] },
+
+  // 33
+  { archivo: 'inmobiliarias-cruzar-interesados', pilar: 'sector',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Inmobiliarias: ¿a quién llamas *primero*?', sub: 'Acaba de entrar un piso nuevo.', pantalla: 'crm' },
+      { tipo: 'lista', titulo: 'Qué apuntar de cada interesado', items: ['Zona y presupuesto máximo', 'Habitaciones que necesita', 'Lo que descarta seguro', 'Para cuándo lo busca'] },
+      { tipo: 'texto', titulo: 'Por qué así', texto: 'Si está en campos separados, puedes *filtrar en segundos*. Si está en una nota de texto, dependes de que alguien se acuerde de esa persona.' },
+      { tipo: 'cierre', titulo: 'CRM que cruza inmuebles con interesados' }
+    ],
+    ig: ['El comprador de tu próximo piso puede estar ya en tu agenda. La cuestión es si puedes encontrarlo.', 'Envíaselo a quien trabaje en una inmobiliaria.'],
+    li: ['Cuando entra un inmueble nuevo, muchas agencias publican el anuncio y esperan, aunque ya tengan en su agenda a personas que buscaban algo parecido.', 'La diferencia está en cómo se guardó la información. Zona, presupuesto, habitaciones y plazo en campos separados permiten filtrar. En una nota libre, todo depende de la memoria del agente.', '¿Cómo lo hacéis en vuestra agencia?'],
+    hashtags: ['#inmobiliarias', '#crminmobiliario', '#agentesinmobiliarios', '#ventas'] },
+
+  // 34
+  { archivo: 'codigos-de-producto', pilar: 'guia',
+    diapositivas: [
+      { tipo: 'portada', titulo: '*Códigos* de producto que no dan problemas', foto: 'tienda.jpg' },
+      { tipo: 'comparar', titulo: 'Los fallos más comunes', a: 'Así no', b: 'Así sí', filas: [['Camiseta azul nueva', 'CAM-AZU-M'], ['El precio en el código', 'El precio en su campo'], ['Reutilizar códigos viejos', 'Uno nuevo, siempre']] },
+      { tipo: 'lista', titulo: 'Tres reglas', items: ['Corto y siempre igual de largo', 'Sin espacios, tildes ni eñes', 'Sin confundir la O con el cero'] },
+      { tipo: 'cierre', titulo: 'Catálogo e inventario bien ordenados' }
+    ],
+    ig: ['Un buen código de producto se entiende, no cambia nunca y no se repite. Con eso evitas muchos líos de inventario.', 'Guárdalo antes de crear el próximo artículo.'],
+    li: ['Antes de instalar cualquier sistema de inventario conviene resolver algo muy básico: cómo se llama cada producto.', 'Un código útil es corto, tiene siempre la misma estructura y no incluye datos que cambian, como el precio o el proveedor. Y cuando un artículo se retira, su código no se reutiliza, porque mezclaría el historial de dos productos distintos.'],
+    hashtags: ['#inventario', '#comercio', '#catalogo', '#sku'] },
+
+  // 35
+  { archivo: 'area-de-clientes', pilar: 'solucion',
+    diapositivas: [
+      { tipo: 'portada', titulo: '*¿Cómo va* lo mío?', sub: 'La llamada que un área de clientes puede ahorrarte.', foto: 'gerente.jpg' },
+      { tipo: 'movil', pantalla: 'ticket', titulo: 'El cliente *lo mira solo*', datos: [['Estado', 'En qué punto está lo que pidió.'], ['Historial', 'Lo anterior, sin buscar emails.'], ['Mensajes', 'Cada duda, junto a su caso.']] },
+      { tipo: 'lista', titulo: 'Empieza por lo que más preguntan', items: ['¿Cuándo estará listo?', '¿Me reenvías la factura?', '¿Qué documento falta?'] },
+      { tipo: 'cierre', titulo: 'Áreas de clientes con tu marca' }
+    ],
+    ig: ['Apunta durante una semana qué te preguntan los clientes por teléfono. Las tres preguntas más repetidas son tu área de clientes.', '¿Cuál es la que más escuchas? Déjala en comentarios.'],
+    li: ['Buena parte de las llamadas que recibe una pyme no son consultas nuevas: son clientes que quieren saber cómo va lo suyo, una factura que no encuentran o un documento pendiente.', 'Un área de clientes resuelve eso sin que nadie tenga que buscar y contestar. No hace falta que lo tenga todo: basta con empezar por las tres preguntas que más se repiten.'],
+    hashtags: ['#atencionalcliente', '#areadeclientes', '#plataformaweb', '#pymes'] },
+
+  // 36
+  { archivo: 'constructoras-gastos-por-obra', pilar: 'sector',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Reformas: ¿esta obra *da dinero*?', pantalla: 'panel' },
+      { tipo: 'lista', titulo: 'Cada gasto, con su obra', items: ['Material, también los tiques pequeños', 'Horas de cada persona', 'Subcontratas', 'Extras que pide el cliente'] },
+      { tipo: 'texto', titulo: 'Lo que más se escapa', texto: 'Los *extras de palabra*. «Ya que estás, cámbiame esto» se hace, no se apunta y no se cobra. Foto, precio y visto bueno antes de empezar.' },
+      { tipo: 'cierre', titulo: 'Control de costes por obra, desde el móvil' }
+    ],
+    ig: ['Saber si una obra dejó dinero cuando ya está cerrada sirve de poco. Hay que verlo mientras aún se puede corregir.', 'Envíaselo a quien lleve obras o reformas.'],
+    li: ['En construcción y reformas es habitual conocer el resultado de una obra cuando ya ha terminado, al juntar facturas, tiques y horas.', 'Asignar cada gasto a su obra en el momento permite comparar con el presupuesto mientras todavía hay margen. Y hay una partida que merece atención especial: los extras acordados de palabra, que se ejecutan y muchas veces no llegan a la factura.'],
+    hashtags: ['#construccion', '#reformas', '#controldecostes', '#obras'] },
+
+  // 37
+  { archivo: 'rutina-lunes-plantilla-crm', pilar: 'gratis',
+    diapositivas: [
+      { tipo: 'portada', etiqueta: 'Con plantilla gratis', titulo: 'La rutina del lunes *para tus ventas*', pantalla: 'crm' },
+      { tipo: 'lista', numerada: true, titulo: 'Cuatro pasos', items: ['Filtra los seguimientos de la semana', 'Cambia de etapa lo que avanzó', 'Cierra lo que ya no va a salir', 'Pon fecha a todo lo que quede'] },
+      { tipo: 'texto', titulo: 'La regla', texto: 'Ninguna oportunidad abierta *sin próxima fecha*. Si no sabes cuándo vuelves a hablar con alguien, todavía no es un seguimiento.' },
+      { tipo: 'cierre', titulo: 'Descarga la plantilla en konte.es', texto: 'Busca «plantilla CRM gratis». Es una hoja de cálculo.' }
+    ],
+    ig: ['Una lista de clientes solo ayuda si alguien la mira. Esta rutina de lunes funciona con una simple hoja de cálculo.', 'Guárdalo y descarga la plantilla gratis en konte.es.'],
+    li: ['Tener una plantilla de CRM es la mitad del trabajo. La otra mitad es el hábito de revisarla.', 'Proponemos una rutina para los lunes: ver los seguimientos de la semana, actualizar etapas, cerrar lo que ya no va a salir y poner fecha a todo lo demás. Una oportunidad abierta sin próxima fecha acaba olvidada.', 'La plantilla es gratuita y está en konte.es.'],
+    hashtags: ['#ventas', '#plantillagratis', '#crm', '#organizacion'] },
+
+  // 38
+  { archivo: 'todos-ven-todo', pilar: 'problema',
+    diapositivas: [
+      { tipo: 'portada', titulo: '*Cualquiera* puede borrar todo en tu empresa', foto: 'socios.jpg' },
+      { tipo: 'lista', mal: true, titulo: 'Revisa si te pasa', items: ['Una contraseña para todo el equipo', 'Exempleados que aún tienen acceso', 'Carpetas abiertas a quien tenga enlace'] },
+      { tipo: 'lista', numerada: true, titulo: 'Arréglalo en una tarde', items: ['Haz una lista de quién entra adónde', 'Quita a quien ya no está', 'Un usuario por persona', 'Editar, solo quien lo necesita'] },
+      { tipo: 'cierre', titulo: 'Sistemas con permisos para cada puesto' }
+    ],
+    ig: ['No hace falta mala intención: basta con que alguien borre una fila sin querer y nadie sepa quién fue.', 'Guárdalo y dedica una tarde a revisar los accesos.'],
+    li: ['Los permisos son una de esas cosas que nadie revisa hasta que algo desaparece. Contraseñas compartidas, antiguos empleados que siguen teniendo acceso, carpetas abiertas a cualquiera con el enlace.', 'La primera revisión se puede hacer en una tarde: lista de accesos, bajas pendientes, un usuario por persona y permiso de edición solo para quien lo necesita.', '¿Sabes quién puede ver hoy tu lista de clientes?'],
+    hashtags: ['#seguridad', '#protecciondedatos', '#pymes', '#googledrive'] },
+
+  // 39
+  { archivo: 'academias-recuperar-clases', pilar: 'sector',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Academias: el lío de *recuperar clases*', sub: 'Se arregla con una norma escrita, no con más mensajes.' },
+      { tipo: 'lista', titulo: 'Escribe la norma', items: ['Con cuánta antelación hay que avisar', 'Cuántas clases se recuperan al mes', 'En qué grupos hay sitio', 'Cuándo caduca la recuperación'] },
+      { tipo: 'texto', titulo: 'Después, que se aplique sola', texto: 'Si la norma es clara, la familia puede *elegir grupo con plaza* sin escribirte, y tú dejas de llevar la cuenta en una libreta.' },
+      { tipo: 'cierre', titulo: 'Grupos, plazas y asistencia en un sitio' }
+    ],
+    ig: ['«El martes no puede venir, ¿cuándo la recupera?» Si contestas esto varias veces por semana, te falta una norma escrita.', 'Envíaselo a quien lleve una academia.'],
+    li: ['En academias de idiomas, música o refuerzo, las recuperaciones consumen mucho más tiempo del que parece: mensajes, huecos por grupo y excepciones que nadie recuerda.', 'El primer paso no es técnico. Es escribir la norma: antelación, límite mensual, grupos disponibles y caducidad. Una vez escrita, un sistema puede aplicarla y mostrar a cada familia los grupos con plaza.'],
+    hashtags: ['#academias', '#formacion', '#escuelasdemusica', '#gestiondealumnos'] },
+
+  // 40
+  { archivo: 'mito-cuando-crezcamos', pilar: 'mito',
+    diapositivas: [
+      { tipo: 'portada', titulo: '*Mito:* «Ya nos organizaremos cuando crezcamos»', foto: 'produccion.jpg' },
+      { tipo: 'texto', titulo: 'Suele ser al revés', texto: 'Con más pedidos hay menos tiempo para ordenar y más datos que pasar. *El desorden crece* al mismo ritmo que la empresa.' },
+      { tipo: 'lista', titulo: 'Lo mínimo, aunque seáis tres', items: ['Una sola lista de clientes', 'Pedidos numerados', 'Cada tarea con un responsable'] },
+      { tipo: 'cierre', titulo: 'Empieza pequeño y añade módulos después' }
+    ],
+    ig: ['No hace falta un gran sistema para una empresa de tres personas. Sí hace falta una lista de clientes que no esté en tres móviles.', '¿Cuál de las tres os falta? Te leemos.'],
+    li: ['«Ya nos organizaremos cuando crezcamos» suena prudente, pero el momento de más trabajo suele ser el peor para ordenar.', 'Para un equipo pequeño basta con poco: una única lista de clientes, pedidos numerados y un responsable por tarea. Puede empezar en una hoja de cálculo. Lo importante es que los datos estén en un solo sitio cuando haga falta dar el siguiente paso.'],
+    hashtags: ['#emprendedores', '#pymes', '#organizacion', '#gestionempresarial'] },
+
+  // 41
+  { archivo: 'distribuidoras-pedidos-por-audio', pilar: 'sector',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Distribuidoras: «Mándame *lo de siempre*»', foto: 'almacen.jpg' },
+      { tipo: 'lista', mal: true, titulo: 'Un pedido por audio deja dudas', items: ['¿Cajas o unidades?', '¿Con qué tarifa?', '¿Queda stock?'] },
+      { tipo: 'movil', pantalla: 'stock', titulo: 'Un catálogo *para pedir*', datos: [['Repetir pedido', 'Lo de siempre, pero por escrito.'], ['Su tarifa', 'Cada cliente ve sus precios.'], ['Stock a la vista', 'Antes de confirmar, no después.']] },
+      { tipo: 'cierre', titulo: 'Pedidos de clientes directos al almacén' }
+    ],
+    ig: ['«Lo de siempre» es muy cómodo para quien pide y un acertijo para quien prepara el pedido.', '¿Cuál es el pedido más confuso que te han mandado? Cuéntanos.'],
+    li: ['En distribución, muchos pedidos siguen llegando por audio, foto o mensaje. Alguien los interpreta, los copia y llama para resolver dudas: cajas o unidades, qué tarifa, si queda stock.', 'Un catálogo de pedidos con la tarifa de cada cliente y la opción de repetir el pedido anterior mantiene la comodidad de «lo de siempre», pero por escrito y sin que nadie tenga que copiarlo.'],
+    hashtags: ['#distribucion', '#mayoristas', '#pedidosonline', '#logistica'] },
+
+  // 42
+  { archivo: 'cuadrante-de-turnos', pilar: 'solucion',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Turnos sin discusiones: *el cuadrante*', foto: 'clinica.jpg' },
+      { tipo: 'lista', numerada: true, titulo: 'Hazlo en este orden', items: ['Cuánta gente hace falta por franja', 'Vacaciones y ausencias ya aprobadas', 'Fines de semana, repartidos', 'Publícalo siempre el mismo día'] },
+      { tipo: 'movil', pantalla: 'fichaje', titulo: 'Y luego, *en el móvil*', datos: [['Una versión', 'No una foto antigua en el grupo.'], ['Cambios', 'Se piden y se aprueban allí.'], ['Horas', 'Lo previsto, junto a lo fichado.']] },
+      { tipo: 'cierre', titulo: 'Turnos y fichaje en el mismo sistema' }
+    ],
+    ig: ['Casi todas las discusiones por turnos vienen de dos cosas: se publica tarde o hay varias versiones dando vueltas.', 'Guárdalo para el próximo cuadrante.'],
+    li: ['Hacer el cuadrante empezando por los nombres suele acabar en parches. Funciona mejor empezar por la necesidad: cuántas personas hacen falta en cada franja.', 'Después se colocan las vacaciones aprobadas, se reparten los fines de semana y se publica siempre el mismo día. Si además se consulta desde el móvil, desaparece la duda de cuál es la última versión.'],
+    hashtags: ['#turnos', '#recursoshumanos', '#cuadrante', '#controlhorario'] },
+
+  // 43
+  { archivo: 'asesorias-pedir-documentos', pilar: 'guia',
+    diapositivas: [
+      { tipo: 'portada', titulo: 'Asesorías: pide los documentos *una sola vez*', foto: 'gerente.jpg' },
+      { tipo: 'comparar', titulo: 'El mensaje cambia todo', a: 'Así no', b: 'Así sí', filas: [['«Mándame lo del trimestre»', 'Lista exacta de documentos'], ['«Cuando puedas»', 'Una fecha límite'], ['Por email, WhatsApp y papel', 'Un único sitio para subirlos']] },
+      { tipo: 'texto', titulo: 'Y el recordatorio', texto: 'Que salga solo y *solo a quien le falta algo*, diciendo qué le falta. Quien ya lo entregó todo no debería recibir otro aviso.' },
+      { tipo: 'cierre', titulo: 'Recogida de documentos con avisos automáticos' }
+    ],
+    ig: ['Si cada trimestre persigues a los mismos clientes por los mismos papeles, prueba a cambiar cómo los pides.', 'Envíaselo a quien trabaje en una asesoría o gestoría.'],
+    li: ['En asesorías y gestorías, cada cierre de trimestre trae la misma escena: emails, llamadas y mensajes para conseguir los documentos que faltan.', 'Tres cambios ayudan: una lista exacta en lugar de «lo del trimestre», una fecha límite y un único sitio para subirlo todo. A partir de ahí, el recordatorio puede enviarse solo y únicamente a quien tiene algo pendiente, indicando qué le falta.'],
+    hashtags: ['#asesorias', '#gestorias', '#automatizacion', '#documentos'] },
 ];

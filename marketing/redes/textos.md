@@ -625,3 +625,345 @@ Con el parte en el móvil (fotos, materiales, horas y firma) la oficina lo recib
 Más en https://www.konte.es
 
 #serviciotecnico #mantenimiento #instaladores
+
+## 029-restaurantes-reservas-telefono · sector
+
+### Instagram
+
+Antes de poner reservas online, decide cuatro cosas: mesas libres, duración del turno, límite para cancelar y grupos.
+
+Guárdalo y envíaselo a quien coge el teléfono en tu restaurante.
+
+Más en konte.es (enlace en la bio).
+
+#restaurantes #hosteleria #reservasonline #gestionrestaurantes
+
+### LinkedIn
+
+En muchos restaurantes, el teléfono suena justo cuando nadie puede atenderlo. Abrir las reservas online ayuda, pero solo si antes se fijan las reglas.
+
+Son cuatro decisiones: cuántas mesas se guardan para quien entra sin reserva, cuánto dura cada turno, hasta cuándo se puede cancelar y a partir de cuántas personas hay que llamar.
+
+Con esas reglas claras, el sistema ofrece solo los huecos reales y el equipo trabaja con una única lista.
+
+Más en https://www.konte.es
+
+#restaurantes #hosteleria #reservasonline
+
+## 030-limpiar-lista-de-clientes · guia
+
+### Instagram
+
+Un sistema nuevo con datos viejos y duplicados empieza mal. Limpiar la lista antes ahorra mucho trabajo después.
+
+Guárdalo para el día que cambies de programa.
+
+Más en konte.es (enlace en la bio).
+
+#basededatos #crm #excel #pymes
+
+### LinkedIn
+
+Al cambiar de sistema, lo que más se subestima no es el programa: es el estado de los datos que se van a pasar.
+
+Un orden que funciona: copia de seguridad, un dato por columna, teléfonos con el mismo formato y, al final, duplicados. Y mejor buscarlos por email, teléfono o NIF, porque el nombre de una misma empresa suele estar escrito de varias maneras.
+
+¿Cuándo fue la última vez que alguien revisó vuestra lista de clientes?
+
+Más en https://www.konte.es
+
+#basededatos #crm #excel
+
+## 031-mito-equipo-no-lo-usara · mito
+
+### Instagram
+
+Cuando un equipo no usa el programa nuevo, pocas veces es por cabezonería. Suele ser porque les da más trabajo que antes.
+
+¿Te ha pasado? Cuéntanos qué programa acabó abandonado.
+
+Más en konte.es (enlace en la bio).
+
+#gestiondelcambio #equipos #digitalizacion #pymes
+
+### LinkedIn
+
+«Mi equipo no lo va a usar» es una de las dudas más razonables antes de cambiar de sistema. Pero casi siempre depende de la implantación, no de las personas.
+
+Ayuda que lo prueben antes de que esté terminado, empezar por una sola tarea y poner fecha para cerrar el Excel antiguo. Mientras los dos convivan, ganará el de siempre.
+
+Y una pregunta a tiempo: ¿qué te ahorraría trabajo a ti?
+
+Más en https://www.konte.es
+
+#gestiondelcambio #equipos #digitalizacion
+
+## 032-producto-que-caduca · problema
+
+### Instagram
+
+Lo que caduca primero tiene que salir primero. Parece obvio, hasta que llega un palé y se coloca delante del anterior.
+
+Guárdalo si trabajas con alimentación, cosmética o farmacia.
+
+Más en konte.es (enlace en la bio).
+
+#caducidades #almacen #alimentacion #inventario
+
+### LinkedIn
+
+El producto caducado rara vez es un problema de compras. Suele empezar en la recepción: la fecha se queda en la caja y nadie la registra.
+
+Apuntar la caducidad al recibir, colocar delante lo que vence antes y revisar cada semana lo más próximo ya cambia mucho, incluso con una hoja de cálculo. Cuando hay muchas referencias, conviene que el sistema avise con margen para poder actuar.
+
+Más en https://www.konte.es
+
+#caducidades #almacen #alimentacion
+
+## 033-inmobiliarias-cruzar-interesados · sector
+
+### Instagram
+
+El comprador de tu próximo piso puede estar ya en tu agenda. La cuestión es si puedes encontrarlo.
+
+Envíaselo a quien trabaje en una inmobiliaria.
+
+Más en konte.es (enlace en la bio).
+
+#inmobiliarias #crminmobiliario #agentesinmobiliarios #ventas
+
+### LinkedIn
+
+Cuando entra un inmueble nuevo, muchas agencias publican el anuncio y esperan, aunque ya tengan en su agenda a personas que buscaban algo parecido.
+
+La diferencia está en cómo se guardó la información. Zona, presupuesto, habitaciones y plazo en campos separados permiten filtrar. En una nota libre, todo depende de la memoria del agente.
+
+¿Cómo lo hacéis en vuestra agencia?
+
+Más en https://www.konte.es
+
+#inmobiliarias #crminmobiliario #agentesinmobiliarios
+
+## 034-codigos-de-producto · guia
+
+### Instagram
+
+Un buen código de producto se entiende, no cambia nunca y no se repite. Con eso evitas muchos líos de inventario.
+
+Guárdalo antes de crear el próximo artículo.
+
+Más en konte.es (enlace en la bio).
+
+#inventario #comercio #catalogo #sku
+
+### LinkedIn
+
+Antes de instalar cualquier sistema de inventario conviene resolver algo muy básico: cómo se llama cada producto.
+
+Un código útil es corto, tiene siempre la misma estructura y no incluye datos que cambian, como el precio o el proveedor. Y cuando un artículo se retira, su código no se reutiliza, porque mezclaría el historial de dos productos distintos.
+
+Más en https://www.konte.es
+
+#inventario #comercio #catalogo
+
+## 035-area-de-clientes · solucion
+
+### Instagram
+
+Apunta durante una semana qué te preguntan los clientes por teléfono. Las tres preguntas más repetidas son tu área de clientes.
+
+¿Cuál es la que más escuchas? Déjala en comentarios.
+
+Más en konte.es (enlace en la bio).
+
+#atencionalcliente #areadeclientes #plataformaweb #pymes
+
+### LinkedIn
+
+Buena parte de las llamadas que recibe una pyme no son consultas nuevas: son clientes que quieren saber cómo va lo suyo, una factura que no encuentran o un documento pendiente.
+
+Un área de clientes resuelve eso sin que nadie tenga que buscar y contestar. No hace falta que lo tenga todo: basta con empezar por las tres preguntas que más se repiten.
+
+Más en https://www.konte.es
+
+#atencionalcliente #areadeclientes #plataformaweb
+
+## 036-constructoras-gastos-por-obra · sector
+
+### Instagram
+
+Saber si una obra dejó dinero cuando ya está cerrada sirve de poco. Hay que verlo mientras aún se puede corregir.
+
+Envíaselo a quien lleve obras o reformas.
+
+Más en konte.es (enlace en la bio).
+
+#construccion #reformas #controldecostes #obras
+
+### LinkedIn
+
+En construcción y reformas es habitual conocer el resultado de una obra cuando ya ha terminado, al juntar facturas, tiques y horas.
+
+Asignar cada gasto a su obra en el momento permite comparar con el presupuesto mientras todavía hay margen. Y hay una partida que merece atención especial: los extras acordados de palabra, que se ejecutan y muchas veces no llegan a la factura.
+
+Más en https://www.konte.es
+
+#construccion #reformas #controldecostes
+
+## 037-rutina-lunes-plantilla-crm · gratis
+
+### Instagram
+
+Una lista de clientes solo ayuda si alguien la mira. Esta rutina de lunes funciona con una simple hoja de cálculo.
+
+Guárdalo y descarga la plantilla gratis en konte.es.
+
+Más en konte.es (enlace en la bio).
+
+#ventas #plantillagratis #crm #organizacion
+
+### LinkedIn
+
+Tener una plantilla de CRM es la mitad del trabajo. La otra mitad es el hábito de revisarla.
+
+Proponemos una rutina para los lunes: ver los seguimientos de la semana, actualizar etapas, cerrar lo que ya no va a salir y poner fecha a todo lo demás. Una oportunidad abierta sin próxima fecha acaba olvidada.
+
+La plantilla es gratuita y está en konte.es.
+
+Más en https://www.konte.es
+
+#ventas #plantillagratis #crm
+
+## 038-todos-ven-todo · problema
+
+### Instagram
+
+No hace falta mala intención: basta con que alguien borre una fila sin querer y nadie sepa quién fue.
+
+Guárdalo y dedica una tarde a revisar los accesos.
+
+Más en konte.es (enlace en la bio).
+
+#seguridad #protecciondedatos #pymes #googledrive
+
+### LinkedIn
+
+Los permisos son una de esas cosas que nadie revisa hasta que algo desaparece. Contraseñas compartidas, antiguos empleados que siguen teniendo acceso, carpetas abiertas a cualquiera con el enlace.
+
+La primera revisión se puede hacer en una tarde: lista de accesos, bajas pendientes, un usuario por persona y permiso de edición solo para quien lo necesita.
+
+¿Sabes quién puede ver hoy tu lista de clientes?
+
+Más en https://www.konte.es
+
+#seguridad #protecciondedatos #pymes
+
+## 039-academias-recuperar-clases · sector
+
+### Instagram
+
+«El martes no puede venir, ¿cuándo la recupera?» Si contestas esto varias veces por semana, te falta una norma escrita.
+
+Envíaselo a quien lleve una academia.
+
+Más en konte.es (enlace en la bio).
+
+#academias #formacion #escuelasdemusica #gestiondealumnos
+
+### LinkedIn
+
+En academias de idiomas, música o refuerzo, las recuperaciones consumen mucho más tiempo del que parece: mensajes, huecos por grupo y excepciones que nadie recuerda.
+
+El primer paso no es técnico. Es escribir la norma: antelación, límite mensual, grupos disponibles y caducidad. Una vez escrita, un sistema puede aplicarla y mostrar a cada familia los grupos con plaza.
+
+Más en https://www.konte.es
+
+#academias #formacion #escuelasdemusica
+
+## 040-mito-cuando-crezcamos · mito
+
+### Instagram
+
+No hace falta un gran sistema para una empresa de tres personas. Sí hace falta una lista de clientes que no esté en tres móviles.
+
+¿Cuál de las tres os falta? Te leemos.
+
+Más en konte.es (enlace en la bio).
+
+#emprendedores #pymes #organizacion #gestionempresarial
+
+### LinkedIn
+
+«Ya nos organizaremos cuando crezcamos» suena prudente, pero el momento de más trabajo suele ser el peor para ordenar.
+
+Para un equipo pequeño basta con poco: una única lista de clientes, pedidos numerados y un responsable por tarea. Puede empezar en una hoja de cálculo. Lo importante es que los datos estén en un solo sitio cuando haga falta dar el siguiente paso.
+
+Más en https://www.konte.es
+
+#emprendedores #pymes #organizacion
+
+## 041-distribuidoras-pedidos-por-audio · sector
+
+### Instagram
+
+«Lo de siempre» es muy cómodo para quien pide y un acertijo para quien prepara el pedido.
+
+¿Cuál es el pedido más confuso que te han mandado? Cuéntanos.
+
+Más en konte.es (enlace en la bio).
+
+#distribucion #mayoristas #pedidosonline #logistica
+
+### LinkedIn
+
+En distribución, muchos pedidos siguen llegando por audio, foto o mensaje. Alguien los interpreta, los copia y llama para resolver dudas: cajas o unidades, qué tarifa, si queda stock.
+
+Un catálogo de pedidos con la tarifa de cada cliente y la opción de repetir el pedido anterior mantiene la comodidad de «lo de siempre», pero por escrito y sin que nadie tenga que copiarlo.
+
+Más en https://www.konte.es
+
+#distribucion #mayoristas #pedidosonline
+
+## 042-cuadrante-de-turnos · solucion
+
+### Instagram
+
+Casi todas las discusiones por turnos vienen de dos cosas: se publica tarde o hay varias versiones dando vueltas.
+
+Guárdalo para el próximo cuadrante.
+
+Más en konte.es (enlace en la bio).
+
+#turnos #recursoshumanos #cuadrante #controlhorario
+
+### LinkedIn
+
+Hacer el cuadrante empezando por los nombres suele acabar en parches. Funciona mejor empezar por la necesidad: cuántas personas hacen falta en cada franja.
+
+Después se colocan las vacaciones aprobadas, se reparten los fines de semana y se publica siempre el mismo día. Si además se consulta desde el móvil, desaparece la duda de cuál es la última versión.
+
+Más en https://www.konte.es
+
+#turnos #recursoshumanos #cuadrante
+
+## 043-asesorias-pedir-documentos · guia
+
+### Instagram
+
+Si cada trimestre persigues a los mismos clientes por los mismos papeles, prueba a cambiar cómo los pides.
+
+Envíaselo a quien trabaje en una asesoría o gestoría.
+
+Más en konte.es (enlace en la bio).
+
+#asesorias #gestorias #automatizacion #documentos
+
+### LinkedIn
+
+En asesorías y gestorías, cada cierre de trimestre trae la misma escena: emails, llamadas y mensajes para conseguir los documentos que faltan.
+
+Tres cambios ayudan: una lista exacta en lugar de «lo del trimestre», una fecha límite y un único sitio para subirlo todo. A partir de ahí, el recordatorio puede enviarse solo y únicamente a quien tiene algo pendiente, indicando qué le falta.
+
+Más en https://www.konte.es
+
+#asesorias #gestorias #automatizacion
